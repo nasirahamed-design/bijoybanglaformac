@@ -1091,10 +1091,16 @@ window.phoneEdit = function (now, was, fixedLen) {
     const esc = t => t.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
     const linkify = t => esc(t).replace(/https?:\/\/[^\s)]+/g, u => '<a href="' + u + '">' + u.replace(/^https?:\/\//, "") + "</a>");
     ol.innerHTML = releases.map(r => {
-      const notes = lang === "bn" ? "" : (r.body || "").split(/\r?\n/).map(l => l.trim()).filter(l => /^[-*] /.test(l)).map(l => "<li>" + linkify(l.slice(2)) + "</li>").join("");
+      // Release notes: English bullets first; bullets after a "## বাংলা" heading are the
+      // Bangla notes. The Bangla page shows those when a release has them, else the English ones.
+      const lines = (r.body || "").split(/\r?\n/).map(l => l.trim());
+      const cut = lines.findIndex(l => /^#*\s*বাংলা/.test(l));
+      const bullets = part => part.filter(l => /^[-*] /.test(l)).map(l => "<li>" + linkify(l.slice(2)) + "</li>").join("");
+      const enNotes = bullets(cut < 0 ? lines : lines.slice(0, cut)), bnNotes = cut < 0 ? "" : bullets(lines.slice(cut + 1));
+      const notes = lang === "bn" && bnNotes ? bnNotes : enNotes;
       const d = new Date(r.published_at);
       const date = isNaN(d) ? "" : d.toLocaleDateString(lang === "bn" ? "bn-BD" : "en-IE", { day: "numeric", month: "long", year: "numeric" });
-      return '<li><div><span class="rel-tag">' + esc(r.tag_name) + '</span><span class="rel-date">' + date + "</span></div>" + (notes ? "<ul>" + notes + "</ul>" : "<div></div>") + "</li>";
+      return '<li><div><span class="rel-tag">' + esc(r.tag_name) + '</span><span class="rel-date">' + date + "</span></div>" + (notes ? "<ul" + (lang === "bn" && !bnNotes ? ' lang="en"' : "") + ">" + notes + "</ul>" : "<div></div>") + "</li>";
     }).join("");
     box.hidden = false;
   }
