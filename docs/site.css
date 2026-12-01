@@ -210,15 +210,6 @@ footer.site .stats span { font-size: 12px; }
 }
 
 /* ---------- Floating bar: like a product page sub-nav ---------- */
-.stick { background: color-mix(in srgb, var(--paper) 80%, transparent); -webkit-backdrop-filter: saturate(1.8) blur(20px); backdrop-filter: saturate(1.8) blur(20px); box-shadow: 0 1px 0 var(--line); }
-.stick .wrap { height: 52px; }
-.stick-brand { font: 600 13px var(--sans); letter-spacing: .04em; }
-.stick-brand img { height: 36px; }
-.stick-nav a { border-radius: 0; padding: 6px 10px; color: var(--ink); opacity: .75; font-size: 13px; font-weight: 400; }
-.stick-nav a:hover { opacity: 1; color: var(--ink); }
-.stick-nav a.here { background: none; opacity: 1; color: var(--ink); font-weight: 600; }
-.stick-dl { background: var(--green); border-radius: 980px; padding: 6px 15px; font: 500 13px var(--sans); }
-.stick-dl svg { width: 15px; height: 15px; }
 
 /* Helper and back to top */
 .hk-open { font-family: var(--sans); font-weight: 500; border-radius: 980px; box-shadow: 0 8px 24px -10px rgba(0, 0, 0, .35); }
@@ -362,7 +353,6 @@ html.hk-on .to-top, html.kb-full-on .to-top { display: none; }
 /* Bangla headline a little smaller than the English one */
 :root[lang="bn"] .hero h1, :root[lang="bn"]:not([data-theme="dark"]) .hero h1 { font-size: clamp(38px, 6vw, 72px); }
 @media (max-width: 640px) { :root[lang="bn"] .hero h1, :root[lang="bn"]:not([data-theme="dark"]) .hero h1 { font-size: clamp(34px, 9.6vw, 40px); } }
-html[lang="bn"] .stick-brand { letter-spacing: 0; font-size: 14px; }
 
 /* Chat: action buttons and the "Was this helpful?" row under an answer */
 .hk-acts { display: flex; flex-wrap: wrap; gap: 6px; margin: -2px 0 2px; }
@@ -400,3 +390,45 @@ html[lang="bn"] .stick-brand { letter-spacing: 0; font-size: 14px; }
   .hk-msg { font-size: 18px; }
   .hk-head small { font-size: 14.5px; }
 }
+
+/* Floating menu: a rounded bar that drops in once the hero's Download button
+   has scrolled away. Computers show the sections inline; phones and tablets
+   get a menu button that opens the list under the bar. */
+.stick { position: fixed; top: 12px; left: 50%; z-index: 50; width: min(1060px, calc(100% - 24px));
+  transform: translate(-50%, calc(-100% - 64px)); transition: transform .38s cubic-bezier(.2, .8, .2, 1); }
+.stick.on { transform: translate(-50%, 0); }
+.stick-in { display: flex; align-items: center; gap: 12px; min-height: 58px; padding: 7px 8px 7px 18px; border-radius: 999px;
+  background: color-mix(in srgb, var(--paper) 80%, transparent); -webkit-backdrop-filter: saturate(1.8) blur(20px); backdrop-filter: saturate(1.8) blur(20px);
+  box-shadow: 0 0 0 1px var(--line), 0 14px 36px -14px rgba(0, 0, 0, .28); }
+.stick-brand { display: flex; flex: none; }
+.stick-brand img { display: block; height: 36px; width: auto; }
+.stick-nav { display: flex; align-items: center; gap: 2px; margin: 0 auto; }
+.stick-nav a { padding: 8px 14px; border-radius: 999px; color: var(--ink); text-decoration: none; font-size: 15px; font-weight: 400; opacity: .78; white-space: nowrap; transition: background .2s, opacity .2s; }
+.stick-nav a:hover { opacity: 1; background: var(--tint); }
+.stick-nav a.here { opacity: 1; background: var(--mint); color: var(--green-deep); font-weight: 600; }
+.stick-dl { display: inline-flex; flex: none; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 999px; background: var(--green); color: #fff; text-decoration: none; font: 600 15px var(--sans); white-space: nowrap; }
+:root[data-theme="dark"] .stick-dl { color: #000; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .stick-dl { color: #000; } }
+.stick-dl svg { width: 16px; height: 16px; }
+.stick-menu { display: none; }
+@media (max-width: 1000px) {
+  .stick-in { flex-wrap: wrap; border-radius: 26px; padding: 7px 7px 7px 16px; }
+  .stick-dl { margin-left: auto; }
+  .stick-menu { display: grid; place-items: center; flex: none; width: 46px; height: 46px; border: 0; border-radius: 999px; background: var(--tint); color: var(--ink); cursor: pointer; }
+  .stick-menu svg { width: 22px; height: 22px; }
+  .stick-menu path { transition: transform .25s, opacity .2s; transform-origin: 12px 12px; }
+  .stick.open .stick-menu .l1 { transform: translateY(5px) rotate(45deg); }
+  .stick.open .stick-menu .l2 { opacity: 0; }
+  .stick.open .stick-menu .l3 { transform: translateY(-5px) rotate(-45deg); }
+  .stick-nav { display: none; order: 3; flex-basis: 100%; flex-direction: column; align-items: stretch; gap: 2px; margin: 8px 0 2px -9px; }
+  .stick.open .stick-nav { display: flex; }
+  .stick-nav a { padding: 13px 16px; border-radius: 16px; font-size: 18px; opacity: 1; }
+}
+@media (max-width: 640px) {
+  .stick { top: 8px; width: calc(100% - 16px); }
+  .stick-dl { display: none; }
+  .stick-menu { margin-left: auto; }
+  .stick-brand img { height: 34px; }
+  .stick-nav a { font-size: 19px; }
+}
+@media (prefers-reduced-motion: reduce) { .stick, .stick-menu path { transition: none; } }

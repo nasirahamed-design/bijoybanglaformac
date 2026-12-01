@@ -640,30 +640,8 @@ section.news { padding: 40px 0 8px; border-top: 1px solid var(--line); }
 .all-rel { color: var(--green); font-weight: 600; }
 @media (max-width: 640px) { .releases li { grid-template-columns: 1fr; } }
 
-/* ---------- Sticky download bar ---------- */
-.stick { position: fixed; inset: 0 0 auto 0; z-index: 50; transform: translateY(-110%); transition: transform .3s ease;
-  background: color-mix(in srgb, var(--paper) 88%, transparent); -webkit-backdrop-filter: saturate(1.4) blur(12px); backdrop-filter: saturate(1.4) blur(12px);
-  box-shadow: 0 1px 0 var(--line), 0 10px 30px -20px rgba(0, 0, 0, .35); }
-.stick.on { transform: none; }
-section[id] { scroll-margin-top: 66px; }   /* menu links land below the floating bar */
-.stick .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 58px; }
-.stick-brand { display: flex; align-items: center; gap: 12px; color: var(--ink); text-decoration: none; font: 700 15px var(--sans); letter-spacing: .08em; }
-.stick-brand img { display: block; height: 44px; width: auto; }
-.stick-dl { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 10px; color: #fff; text-decoration: none; font: 700 15px var(--sans);
-  background: linear-gradient(180deg, var(--green-2), var(--green)); }
-:root[data-theme="dark"] .stick-dl { color: #0F1712; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .stick-dl { color: #0F1712; } }
-.stick-dl svg { width: 18px; height: 18px; }
-@media (max-width: 480px) { .stick-brand span { display: none; } }
-/* Section menu in the floating bar: computers and tablets only, phones keep logo + Download */
-.stick-nav { display: flex; gap: 4px; margin: 0 auto; }
-.stick-nav a { padding: 7px 13px; border-radius: 999px; color: var(--ink); text-decoration: none; font-size: 15px; font-weight: 500; white-space: nowrap; transition: background .2s, color .2s; }
-.stick-nav a:hover { color: var(--green); }
-.stick-nav a.here { background: var(--mint); color: var(--green-deep); font-weight: 600; }
-html[lang="bn"] .stick-nav a { font-family: "Noto Sans Bengali", "Kohinoor Bangla", -apple-system, sans-serif; }
-@media (max-width: 1080px) { .stick-brand span { display: none; } }
-@media (max-width: 760px) { .stick-nav { display: none; } }
-@media (prefers-reduced-motion: reduce) { .stick { transition: none; } }
+/* ---------- Floating menu: styles in site.css ---------- */
+section[id] { scroll-margin-top: 84px; }   /* menu links land below the floating menu */
 
 /* ---------- Back to top ---------- */
 /* ---------- "Ask a question" helper (helper.js) ---------- */
@@ -736,20 +714,22 @@ html[lang="bn"] .hk-chips button { font-family: "Noto Sans Bengali", "Kohinoor B
 .foot-links { display: flex; flex-wrap: wrap; gap: 6px 22px; }
 html[lang="bn"] .kb-out, html[lang="bn"] .mode .mode-note, html[lang="bn"] .mode li, html[lang="bn"] .releases .rel-date { font-family: "Noto Sans Bengali", "Kohinoor Bangla", -apple-system, sans-serif; }
 </style>
-<link rel="stylesheet" href="../site.css?v=3">
+<link rel="stylesheet" href="../site.css?v=4">
 </head>
 <body>
 <div class="stick" aria-hidden="true" inert>
-  <div class="wrap">
+  <div class="stick-in">
     <a class="stick-brand" href="#" aria-label="বিজয় বাংলা ফর ম্যাক, পাতার শুরুতে ফিরুন"><picture><source srcset="../logo-bn-dark.svg" media="(prefers-color-scheme: dark)"><img src="../logo-bn.svg" width="71" height="44" alt=""></picture></a>
-    <nav class="stick-nav" aria-label="Sections">
+    <nav class="stick-nav" id="stickNav" aria-label="Sections">
+      <a href="#layout" data-i18n="navLayout">লেআউট</a>
       <a href="#install" data-i18n="navInstall">ইনস্টল</a>
       <a href="#typing" data-i18n="navTyping">টাইপের নিয়ম</a>
-      <a href="#layout" data-i18n="navLayout">লেআউট</a>
       <a href="#about" data-i18n="navAbout">পরিচিতি</a>
       <a href="#faq" data-i18n="navFaq">প্রশ্নোত্তর</a>
+      <a class="stick-ext" href="https://github.com/nasirahamed-design/bijoybanglaformac">GitHub</a>
     </nav>
     <a class="stick-dl" href="https://github.com/nasirahamed-design/bijoybanglaformac/releases/latest/download/BijoyBangla.pkg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6 10l6 6 6-6M4 20h16"/></svg><span data-i18n="download">ম্যাকের জন্য ডাউনলোড</span></a>
+    <button type="button" class="stick-menu" aria-expanded="false" aria-controls="stickNav" aria-label="মেনু"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path class="l1" d="M4 7h16"/><path class="l2" d="M4 12h16"/><path class="l3" d="M4 17h16"/></svg></button>
   </div>
 </div>
 
@@ -776,9 +756,9 @@ html[lang="bn"] .kb-out, html[lang="bn"] .mode .mode-note, html[lang="bn"] .mode
 </svg>
       </a>
       <nav class="site" aria-label="Main">
+        <a href="#layout" data-i18n="navLayout">লেআউট</a>
         <a href="#install" data-i18n="navInstall">ইনস্টল</a>
         <a href="#typing" data-i18n="navTyping">টাইপের নিয়ম</a>
-        <a href="#layout" data-i18n="navLayout">লেআউট</a>
         <a href="#about" class="hide-sm" data-i18n="navAbout">পরিচিতি</a>
         <a href="#faq" data-i18n="navFaq">প্রশ্নোত্তর</a>
         <a href="https://github.com/nasirahamed-design/bijoybanglaformac">GitHub</a>
@@ -801,33 +781,32 @@ html[lang="bn"] .kb-out, html[lang="bn"] .mode .mode-note, html[lang="bn"] .mode
           </div>
           <div class="meta" data-i18n="meta"><span class="m1">সংস্করণ <span class="ver">১.১.৫</span>, আকার প্রায় ১ মেগাবাইট</span><span class="m2">macOS 13 Ventura বা পরবর্তী সংস্করণ, Apple silicon ও Intel ম্যাকের জন্য</span><span class="links"><a class="how" href="#install">ইনস্টল করার নিয়ম</a><a class="how" href="/Activation-Guide.pdf">অ্যাক্টিভেশন গাইড (PDF)</a></span></div>
       </div>
-
-      <div class="demo">
-        <div class="demo-bar">
-          <i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i>
-          <span class="badge">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6 10h.01M9 10h.01M12 10h.01M15 10h.01M18 10h.01M7 14h10" stroke-linecap="round"/></svg>
-            <span data-i18n="demoBadge">টাইপ করে দেখুন</span>
-          </span>
-        </div>
-        <label for="pad"><span data-i18n="demoLabel">বিজয় কী চেপে দেখুন, যেমন</span> <b>h f Q V f</b></label>
-        <textarea id="pad" lang="bn" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" inputmode="text" aria-describedby="strip"></textarea>
-        <div class="strip" id="strip" aria-live="polite"></div>
-        <div class="tries" lang="bn">
-          <button type="button" data-keys="dhMghdhlZfVW">বিশ্ববিদ্যালয়</button>
-          <button type="button" data-keys="ckfmfv">তোমার</button>
-          <button type="button" data-keys="chqgoV">বেঙ্গল</button>
-          <button type="button" data-keys="dhHfub">বিভাজন</button>
-          <button type="button" data-keys="dhuW">বিজয়</button>
-          <button type="button" data-keys="gdgsdbcjfe">ইউনিকোড</button>
-          <button type="button" data-keys="jgVfdnj">ক্লাসিক</button>
-        </div>
-        <p class="touch-note" data-i18n="touchNote">ফোন বা ট্যাবলেটে যেকোনো নমুনা শব্দে ট্যাপ করুন, কীভাবে টাইপ হয় দেখতে পাবেন।</p>
-      </div>
     </main>
   </div>
   <svg class="wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60 C 300 10, 560 90, 860 50 S 1300 20, 1440 55 V90 H0 Z"/></svg>
 </div>
+
+<section class="layout" id="layout">
+  <div class="wrap">
+    <h2 data-i18n="layoutTitle">বিজয় কীবোর্ড লেআউট</h2>
+    <p class="lead" data-i18n="layoutLead">নিজের কীবোর্ড দিয়ে বক্সে টাইপ করুন, অথবা নিচের কী-তে চাপুন। প্রতিটি কী-এর দ্বিতীয় অক্ষর দেখতে Shift চেপে ধরুন। বাংলা ও ইংরেজির মধ্যে বদলাতে Esc চাপুন।</p>
+    <div class="kb-stage">
+    <div class="kb-tools">
+      <button type="button" class="shift-toggle" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 3.5 12.5H8V20h8v-7.5h4.5z"/></svg><span>Shift</span></button>
+      <button type="button" class="kb-lang" aria-pressed="false" title="Esc"><span class="cur">বাংলা</span><kbd>Esc</kbd></button>
+      <output class="kb-out" aria-live="polite"></output>
+      <a class="kb-pdf" href="/Bijoy-Keyboard-Layout.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M7 14h10v7H7z"/></svg><span data-i18n="layoutPdf">প্রিন্টযোগ্য লেআউট (PDF)</span></a>
+      <button type="button" class="kb-sound" aria-pressed="false" aria-label="কী-এর শব্দ" title="কী-এর শব্দ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="wave" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/><path class="mute" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
+      <button type="button" class="kb-save" aria-label="টেক্সট ফাইল হিসেবে সেভ করুন"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg><span class="lbl-save" data-i18n="kbSave">সেভ করুন</span><span class="lbl-saved" data-i18n="kbSaved" hidden>সেভ হয়েছে</span></button>
+      <button type="button" class="kb-full"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span class="on-computer" data-i18n="kbWindow">পূর্ণ উইন্ডো</span><span class="on-phone" data-i18n="kbFull">পূর্ণ স্ক্রিন</span></button>
+      <button type="button" class="kb-screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="19" height="14" rx="2"/><path d="M8 21h8M7 9V7.5h2.5M17 9V7.5h-2.5M7 13v1.5h2.5M17 13v1.5h-2.5"/></svg><span data-i18n="kbScreen">পূর্ণ স্ক্রিন</span></button>
+      <button type="button" class="kb-close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span data-i18n="kbClose">বন্ধ করুন</span></button>
+    </div>
+    <textarea class="kb-pad" lang="bn" rows="2" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" inputmode="text" aria-label="বিজয় কী দিয়ে টাইপ করুন"></textarea>
+    <div class="kb" lang="bn" role="group" aria-label="বিজয় কীবোর্ড লেআউট"></div>
+    </div>
+  </div>
+</section>
 
 <section class="see" id="see">
   <div class="wrap">
@@ -919,28 +898,6 @@ html[lang="bn"] .kb-out, html[lang="bn"] .mode .mode-note, html[lang="bn"] .mode
   </div>
 </section>
 
-<section class="layout" id="layout">
-  <div class="wrap">
-    <h2 data-i18n="layoutTitle">বিজয় কীবোর্ড লেআউট</h2>
-    <p class="lead" data-i18n="layoutLead">নিজের কীবোর্ড দিয়ে বক্সে টাইপ করুন, অথবা নিচের কী-তে চাপুন। প্রতিটি কী-এর দ্বিতীয় অক্ষর দেখতে Shift চেপে ধরুন। বাংলা ও ইংরেজির মধ্যে বদলাতে Esc চাপুন।</p>
-    <div class="kb-stage">
-    <div class="kb-tools">
-      <button type="button" class="shift-toggle" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 3.5 12.5H8V20h8v-7.5h4.5z"/></svg><span>Shift</span></button>
-      <button type="button" class="kb-lang" aria-pressed="false" title="Esc"><span class="cur">বাংলা</span><kbd>Esc</kbd></button>
-      <output class="kb-out" aria-live="polite"></output>
-      <a class="kb-pdf" href="/Bijoy-Keyboard-Layout.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M7 14h10v7H7z"/></svg><span data-i18n="layoutPdf">প্রিন্টযোগ্য লেআউট (PDF)</span></a>
-      <button type="button" class="kb-sound" aria-pressed="false" aria-label="কী-এর শব্দ" title="কী-এর শব্দ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="wave" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/><path class="mute" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
-      <button type="button" class="kb-save" aria-label="টেক্সট ফাইল হিসেবে সেভ করুন"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg><span class="lbl-save" data-i18n="kbSave">সেভ করুন</span><span class="lbl-saved" data-i18n="kbSaved" hidden>সেভ হয়েছে</span></button>
-      <button type="button" class="kb-full"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span class="on-computer" data-i18n="kbWindow">পূর্ণ উইন্ডো</span><span class="on-phone" data-i18n="kbFull">পূর্ণ স্ক্রিন</span></button>
-      <button type="button" class="kb-screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="19" height="14" rx="2"/><path d="M8 21h8M7 9V7.5h2.5M17 9V7.5h-2.5M7 13v1.5h2.5M17 13v1.5h-2.5"/></svg><span data-i18n="kbScreen">পূর্ণ স্ক্রিন</span></button>
-      <button type="button" class="kb-close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span data-i18n="kbClose">বন্ধ করুন</span></button>
-    </div>
-    <textarea class="kb-pad" lang="bn" rows="2" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" inputmode="text" aria-label="বিজয় কী দিয়ে টাইপ করুন"></textarea>
-    <div class="kb" lang="bn" role="group" aria-label="বিজয় কীবোর্ড লেআউট"></div>
-    </div>
-  </div>
-</section>
-
 <section class="modes" id="modes">
   <div class="wrap">
     <h2 data-i18n="modesTitle">বিজয় ইউনিকোড, না বিজয় ক্লাসিক?</h2>
@@ -1007,7 +964,7 @@ html[lang="bn"] .kb-out, html[lang="bn"] .mode .mode-note, html[lang="bn"] .mode
     <div>
       <p data-i18n="foot2">এটি একটি স্বতন্ত্র প্রকল্প; আনন্দ কম্পিউটার্সের সঙ্গে এর কোনো সম্পর্ক নেই। ‘বিজয়’ নামটি এর স্বত্বাধিকারীর ট্রেডমার্ক।</p>
     </div>
-    <div class="foot-links"><a href="https://github.com/nasirahamed-design/bijoybanglaformac/issues/new" data-i18n="footReport">সমস্যা জানান</a><a href="https://github.com/nasirahamed-design/bijoybanglaformac" data-i18n="footGit">GitHub-এ সোর্স কোড</a></div>
+    <div class="foot-links"><a href="https://github.com/nasirahamed-design/bijoybanglaformac/issues/new" data-i18n="footReport">সমস্যা জানান</a><a href="https://github.com/nasirahamed-design/bijoybanglaformac" data-i18n="footGit">GitHub-এ সোর্স কোড</a><a href="/bn/privacy/" data-i18n="footPrivacy">গোপনীয়তা নীতি</a><a href="/bn/terms/" data-i18n="footTerms">শর্তাবলি</a><a href="/bn/cookies/" data-i18n="footCookies">কুকি নীতি</a></div>
     <ul class="stats" hidden></ul>
   </div>
 </footer>
@@ -1055,9 +1012,6 @@ window.phoneEdit = function (now, was, fixedLen) {
     seal: "সাইন ও নোটারাইজ করা",
     download: "ম্যাকের জন্য ডাউনলোড",
     meta: '<span class="m1">সংস্করণ <span class="ver">১.১.৫</span>, আকার প্রায় ১ মেগাবাইট</span><span class="m2">macOS 13 Ventura বা পরবর্তী সংস্করণ, Apple silicon ও Intel ম্যাকের জন্য</span><span class="links"><a class="how" href="#install">ইনস্টল করার নিয়ম</a><a class="how" href="/Activation-Guide.pdf">অ্যাক্টিভেশন গাইড (PDF)</a></span>',
-    demoBadge: "টাইপ করে দেখুন", demoLabel: 'বিজয় কী চেপে দেখুন, যেমন',
-    touchNote: 'ফোন বা ট্যাবলেটে যেকোনো নমুনা শব্দে ট্যাপ করুন, কীভাবে টাইপ হয় দেখতে পাবেন।',
-    hintEmpty: 'আপনি যে কী চাপবেন, তা এখানে দেখা যাবে', hintSpace: 'শব্দ শেষ করতে স্পেস চাপুন',
     installTitle: "আপনার Mac-এ বিজয় বাংলা ইনস্টল করুন",
     installSub: 'ইনস্টলারের ধাপগুলো শেষ করুন, জিজ্ঞেস করলে ইনপুট সোর্সের অনুমতি দিন, তারপর লগ আউট করে আবার সাইন ইন করুন। ছবিসহ প্রতিটি ধাপ: <a href="/Activation-Guide.pdf">অ্যাক্টিভেশন গাইড (PDF)</a>।',
     s1t: "স্বাগতম", s1d: 'ইনস্টলারটি খুলে Continue-তে ক্লিক করুন।',
@@ -1080,8 +1034,9 @@ window.phoneEdit = function (now, was, fixedLen) {
     q5: 'টাইপ করতে সমস্যা হলে কীভাবে জানাব?', a5: 'কোন কী চেপেছিলেন এবং কোন বাংলা লেখা আশা করেছিলেন, তা লিখে <a href="https://github.com/nasirahamed-design/bijoybanglaformac/issues">GitHub</a>-এ একটি issue খুলুন।',
     foot2: 'এটি একটি স্বতন্ত্র প্রকল্প; আনন্দ কম্পিউটার্সের সঙ্গে এর কোনো সম্পর্ক নেই। ‘বিজয়’ নামটি এর স্বত্বাধিকারীর ট্রেডমার্ক।',
     footGit: 'GitHub-এ সোর্স কোড',
+    footPrivacy: 'গোপনীয়তা নীতি', footTerms: 'শর্তাবলি', footCookies: 'কুকি নীতি',
   };
-  const EN = { hintEmpty: "The keys you press will appear here", hintSpace: "Press Space to complete the word" };
+  const EN = {};
   document.querySelectorAll("[data-i18n]").forEach(el => { EN[el.dataset.i18n] = el.innerHTML; });
   let lang = "en";
 
@@ -1094,7 +1049,6 @@ window.phoneEdit = function (now, was, fixedLen) {
     document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === next)));
     if (typeof showVersion === "function") showVersion();
     if (typeof showCounts === "function") showCounts();
-    draw();
   }
   // English lives at /, Bangla at /bn/ (its own page, so search engines can index it).
   const PAGE = document.documentElement.dataset.page === "bn" ? "bn" : "en";
@@ -1103,87 +1057,6 @@ window.phoneEdit = function (now, was, fixedLen) {
     try { localStorage.setItem("lang", next); } catch (e) {}
     if (next !== PAGE) location.href = next === "bn" ? "bn/" : "../";
   }));
-
-  /* ---------- Typing demo ---------- */
-  const pad = document.getElementById("pad");
-  const strip = document.getElementById("strip");
-  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let committed = "", word = [], timer = null;
-
-  function draw() {
-    pad.value = committed + Bijoy.render(word);
-    if (document.activeElement === pad) pad.setSelectionRange(pad.value.length, pad.value.length);
-    strip.textContent = "";
-    if (!word.length) {
-      const hint = document.createElement("span");
-      hint.className = "hint";
-      hint.textContent = t(committed ? "hintSpace" : "hintEmpty");
-      strip.append(hint);
-      return;
-    }
-    word.forEach((k, i) => {
-      const cap = document.createElement("span");
-      cap.className = "cap" + (i === word.length - 1 ? " on" : "");
-      cap.textContent = k;
-      strip.append(cap);
-    });
-    const eq = document.createElement("span"); eq.className = "eq"; eq.textContent = "=";
-    const res = document.createElement("span"); res.className = "result"; res.lang = "bn"; res.textContent = Bijoy.render(word);
-    strip.append(eq, res);
-  }
-
-  function commit(extra) { committed += Bijoy.render(word) + (extra || ""); word = []; }
-  function stopAuto() { if (timer) { clearTimeout(timer); timer = null; } }
-
-  pad.addEventListener("keydown", e => {
-    if (e.metaKey || e.ctrlKey || e.altKey) return;
-    stopAuto();
-    // Selected text: Backspace/Delete removes it, any other key types over it
-    if (pad.selectionStart !== pad.selectionEnd) {
-      const v = pad.value;
-      committed = v.slice(0, pad.selectionStart) + v.slice(pad.selectionEnd); word = [];
-      if (e.key === "Backspace" || e.key === "Delete") { e.preventDefault(); draw(); return; }
-    }
-    if (e.key === "Delete") { e.preventDefault(); return; }
-    if (e.key === "Backspace") {
-      e.preventDefault();
-      if (word.length) word.pop(); else committed = Array.from(committed).slice(0, -1).join("");
-      draw(); return;
-    }
-    const ch = Bijoy.usChar(e.code, e.shiftKey);
-    if (ch && Bijoy.isMapped(ch)) { e.preventDefault(); word.push(ch); draw(); return; }
-    if (e.key === " " || e.key === "Enter") { e.preventDefault(); commit(e.key === " " ? " " : "\n"); draw(); return; }
-    if (e.key.length === 1) { e.preventDefault(); commit(e.key); draw(); }
-  });
-  // Phone keyboards send no key codes; keep the box showing the demo text.
-  // Cut, paste or a phone keyboard changed the text: keep what is there now
-  pad.addEventListener("input", () => {
-    const e = phoneEdit(pad.value, committed + Bijoy.render(word), committed.length);
-    if (e && e.at === "none") return;
-    if (e && e.at === "end") {
-      stopAuto();
-      for (const c of e.text) { if (Bijoy.isMapped(c)) word.push(c); else commit(c); }
-      draw(); return;
-    }
-    if (e && e.at === "back" && word.length) { word.pop(); draw(); return; }
-    committed = pad.value; word = [];
-  });
-
-  function play(keys) {
-    stopAuto();
-    // Always leave one space between the word already in the box and the new one
-    const sofar = committed + Bijoy.render(word);
-    commit(sofar && !/\s$/.test(sofar) ? " " : "");
-    if (reduce) { word = keys.split(""); draw(); return; }
-    let i = 0;
-    const step = () => {
-      if (i < keys.length) { word.push(keys[i++]); draw(); timer = setTimeout(step, 230); }
-      else timer = null;
-    };
-    step();
-  }
-  document.querySelectorAll(".tries button").forEach(b =>
-    b.addEventListener("click", () => { play(b.dataset.keys); pad.focus({ preventScroll: true }); }));
 
   /* ---------- Latest version from GitHub ---------- */
   // The Download button always fetches the newest release; this keeps the
@@ -1297,7 +1170,6 @@ window.phoneEdit = function (now, was, fixedLen) {
     location.replace("bn/");
   }
   setLang(PAGE);
-  timer = setTimeout(() => play("hfQVf"), reduce ? 0 : 700);
 })();
 
 // Interactive Bijoy keyboard: type in the box with a real keyboard or by tapping
@@ -1683,17 +1555,29 @@ window.phoneEdit = function (now, was, fixedLen) {
   }
   var bar = document.querySelector('.stick'), btn = document.querySelector('main .download');
   if (!bar || !btn || !('IntersectionObserver' in window)) return;
+  // Phones and tablets: the menu button opens the section list under the bar
+  var menuBtn = bar.querySelector('.stick-menu');
+  function openMenu(open) {
+    bar.classList.toggle('open', open);
+    menuBtn.setAttribute('aria-expanded', String(open));
+  }
+  menuBtn.addEventListener('click', function () { openMenu(!bar.classList.contains('open')); });
+  bar.querySelectorAll('.stick-nav a').forEach(function (a) { a.addEventListener('click', function () { openMenu(false); }); });
+  document.addEventListener('click', function (e) { if (!bar.contains(e.target)) openMenu(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && bar.classList.contains('open')) { openMenu(false); menuBtn.focus(); } });
+  // The menu floats in once the big Download button has scrolled away
   new IntersectionObserver(function (es) {
     var show = !es[0].isIntersecting && es[0].boundingClientRect.top < 0;
     bar.classList.toggle('on', show);
     bar.toggleAttribute('inert', !show);
     bar.setAttribute('aria-hidden', String(!show));
+    if (!show) openMenu(false);
   }).observe(btn);
   // Highlight the menu item for the part of the page being read
   var links = {};
-  bar.querySelectorAll('.stick-nav a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
-  var parts = ['install', 'typing', 'layout', 'modes', 'about', 'news', 'faq'].map(function (id) { return document.getElementById(id); }).filter(Boolean);
-  var owner = { modes: 'layout', news: 'about' };   // sections without their own menu item
+  bar.querySelectorAll('.stick-nav a[href^="#"]').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+  var parts = ['layout', 'see', 'install', 'typing', 'modes', 'about', 'news', 'faq'].map(function (id) { return document.getElementById(id); }).filter(Boolean);
+  var owner = { see: 'layout', modes: 'typing', news: 'about' };   // sections without their own menu item
   function mark() {
     var line = innerHeight * 0.35, cur = null;
     parts.forEach(function (sec) { if (!sec.hidden && sec.getBoundingClientRect().top <= line) cur = sec.id; });

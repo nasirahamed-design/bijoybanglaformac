@@ -39,6 +39,7 @@ ATTRS = {
     "Key sound": "কী-এর শব্দ",
     "Language": "ভাষা",
     "Bijoy Bangla for Mac, back to the top": "বিজয় বাংলা ফর ম্যাক, পাতার শুরুতে ফিরুন",
+    "Menu": "মেনু",
 }
 
 
@@ -128,6 +129,8 @@ def main():
     for en, bn_text in ATTRS.items():
         page = page.replace(f'"{en}"', f'"{bn_text}"')
     out = relink(page) + relink_scripts(scripts)
+    for legal in ("privacy", "terms", "cookies"):
+        out = out.replace(f'href="/{legal}/"', f'href="/bn/{legal}/"')
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(out, encoding="utf-8")
     print(f"wrote {OUT.relative_to(ROOT)} ({len(bn)} Bangla strings)")
