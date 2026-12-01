@@ -18,14 +18,16 @@
 <meta property="og:url" content="https://bijoybanglaformac.com/">
 <meta property="og:title" content="Bijoy for Mac - Free Bijoy Bangla Keyboard for macOS">
 <meta property="og:description" content="ম্যাকে পরিচিত বিজয় লেআউটে বাংলা লিখুন। Unicode Bangla ও SutonnyMJ-সহ বিভিন্ন কাজে ব্যবহার করুন এই বিনামূল্যের macOS কীবোর্ড।">
-<meta property="og:image" content="https://bijoybanglaformac.com/logo.png">
-<meta property="og:image:alt" content="Bijoy Bangla for Mac logo: a laptop showing Bijoy Bangla, with FOR MAC underneath">
+<meta property="og:image" content="https://bijoybanglaformac.com/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Type Bangla on your Mac, the Bijoy way. The keys h f Q V f type বাংলা.">
 <meta property="og:locale" content="en_GB">
 <meta property="og:locale:alternate" content="bn_BD">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Bijoy for Mac - Free Bijoy Bangla Keyboard for macOS">
 <meta name="twitter:description" content="Type Unicode Bangla or classic Bijoy text with the familiar Bijoy layout on your Mac. Free and open source.">
-<meta name="twitter:image" content="https://bijoybanglaformac.com/logo.png">
+<meta name="twitter:image" content="https://bijoybanglaformac.com/og-en.png">
 <script type="application/ld+json">
 [
  {
@@ -173,9 +175,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/noto-sans-bengali.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 :root {
   --green: #0B6B3F;
@@ -714,7 +714,7 @@ html[lang="bn"] .hk-chips button { font-family: "Noto Sans Bengali", "Kohinoor B
 .foot-links { display: flex; flex-wrap: wrap; gap: 6px 22px; }
 html[lang="bn"] .kb-out, html[lang="bn"] .mode .mode-note, html[lang="bn"] .mode li, html[lang="bn"] .releases .rel-date { font-family: "Noto Sans Bengali", "Kohinoor Bangla", -apple-system, sans-serif; }
 </style>
-<link rel="stylesheet" href="site.css?v=4">
+<link rel="stylesheet" href="site.css?v=5">
 </head>
 <body>
 <div class="stick" aria-hidden="true" inert>
@@ -876,6 +876,16 @@ html[lang="bn"] .kb-out, html[lang="bn"] .mode .mode-note, html[lang="bn"] .mode
       </li>
     </ol>
 
+    <div class="uninstall" id="uninstall">
+      <h3 data-i18n="unTitle">Changed your mind? Uninstalling is quick</h3>
+      <ol>
+        <li data-i18n="un1">Click the input menu at the top right of the screen and select <b>Uninstall Bijoy Bangla…</b></li>
+        <li data-i18n="un2">Select Uninstall, then enter your Mac password.</li>
+        <li data-i18n="un3">Log out and sign back in, so the keyboard disappears from the input menu.</li>
+      </ol>
+      <p data-i18n="unAlt">No menu item? In Finder, choose Go &gt; Go to Folder, type <code>/Library/Input Methods</code>, move <b>BijoyBangla.app</b> to the Bin, then log out and back in.</p>
+    </div>
+
   </div>
 </section>
 
@@ -1034,6 +1044,11 @@ window.phoneEdit = function (now, was, fixedLen) {
     q5: 'টাইপ করতে সমস্যা হলে কীভাবে জানাব?', a5: 'কোন কী চেপেছিলেন এবং কোন বাংলা লেখা আশা করেছিলেন, তা লিখে <a href="https://github.com/nasirahamed-design/bijoybanglaformac/issues">GitHub</a>-এ একটি issue খুলুন।',
     foot2: 'এটি একটি স্বতন্ত্র প্রকল্প; আনন্দ কম্পিউটার্সের সঙ্গে এর কোনো সম্পর্ক নেই। ‘বিজয়’ নামটি এর স্বত্বাধিকারীর ট্রেডমার্ক।',
     footGit: 'GitHub-এ সোর্স কোড',
+    unTitle: 'মত বদলেছেন? আনইনস্টল করা সহজ',
+    un1: 'স্ক্রিনের উপরে ডানদিকের ইনপুট মেনুতে ক্লিক করে <b>Uninstall Bijoy Bangla…</b> নির্বাচন করুন',
+    un2: 'Uninstall নির্বাচন করে আপনার ম্যাকের পাসওয়ার্ড দিন।',
+    un3: 'লগ আউট করে আবার সাইন ইন করুন, তাহলে ইনপুট মেনু থেকে কীবোর্ডটি সরে যাবে।',
+    unAlt: 'মেনুতে অপশনটি নেই? Finder-এ Go &gt; Go to Folder নির্বাচন করে <code>/Library/Input Methods</code> লিখুন, <b>BijoyBangla.app</b> ট্র্যাশে (Bin) সরান, তারপর লগ আউট করে আবার সাইন ইন করুন।',
     footPrivacy: 'গোপনীয়তা নীতি', footTerms: 'শর্তাবলি', footCookies: 'কুকি নীতি',
   };
   const EN = {};

@@ -78,11 +78,10 @@ EN["privacy"] = f"""
 
 <h2>Services from other companies</h2>
 <ul>
-<li><b>Google Fonts.</b> The page loads the Noto Sans Bengali font from Google’s servers, so Google receives your IP address and browser details. See <a href="https://policies.google.com/privacy">Google’s privacy policy</a>.</li>
 <li><b>GitHub.</b> The Download button and source code links go to GitHub, which is owned by Microsoft, and <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub’s privacy statement</a> applies there. If our own download counter is unavailable, your browser asks GitHub’s public service for the number of downloads.</li>
 <li><b>Hosting.</b> Our hosting provider stores the website and its server logs for us and may not use them for anything else.</li>
 </ul>
-<p>Google and GitHub may handle data outside the European Economic Area, under the safeguards described in their own policies.</p>
+<p>GitHub may handle data outside the European Economic Area, under the safeguards described in its own policies. The fonts on this site are served from our own server, so no font service sees your visit.</p>
 
 <h2>What we don’t do</h2>
 <ul>
@@ -153,7 +152,7 @@ EN["cookies"] = f"""
 </tbody></table></div>
 
 <h2>Other companies</h2>
-<p>The page loads a font from Google Fonts. This does not set cookies, but Google does receive your IP address (see the <a href="../privacy/">Privacy Policy</a>). When you go to GitHub to download the app or view the source code, GitHub may set its own cookies, as described in <a href="https://docs.github.com/en/site-policy/privacy-policies/github-cookies">GitHub’s cookie policy</a>.</p>
+<p>All fonts and files on the page come from our own server; no other company is contacted when the page loads, apart from GitHub for the download count if our own count is unavailable. When you go to GitHub to download the app or view the source code, GitHub may set its own cookies, as described in <a href="https://docs.github.com/en/site-policy/privacy-policies/github-cookies">GitHub’s cookie policy</a>.</p>
 
 <h2>Clearing it</h2>
 <p>You can remove everything the site has stored by clearing this website’s data in your browser’s settings. The site will simply go back to its normal settings.</p>
@@ -188,11 +187,10 @@ BN["privacy"] = f"""
 
 <h2>অন্য প্রতিষ্ঠানের সেবা</h2>
 <ul>
-<li><b>Google Fonts।</b> পাতাটি গুগলের সার্ভার থেকে Noto Sans Bengali ফন্ট আনে, তাই গুগল আপনার IP ঠিকানা ও ব্রাউজারের তথ্য পায়। দেখুন <a href="https://policies.google.com/privacy">গুগলের গোপনীয়তা নীতি</a>।</li>
 <li><b>GitHub।</b> ডাউনলোড বোতাম ও সোর্স কোডের লিংক মাইক্রোসফটের মালিকানাধীন GitHub-এ নিয়ে যায়, সেখানে <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub-এর গোপনীয়তা বিবৃতি</a> প্রযোজ্য। আমাদের নিজস্ব ডাউনলোড-গণনা না পাওয়া গেলে আপনার ব্রাউজার GitHub-এর উন্মুক্ত সেবা থেকে ডাউনলোডের সংখ্যা জেনে নেয়।</li>
 <li><b>হোস্টিং।</b> আমাদের হোস্টিং প্রতিষ্ঠান আমাদের হয়ে ওয়েবসাইট ও সার্ভার লগ সংরক্ষণ করে, এবং অন্য কোনো কাজে এগুলো ব্যবহার করতে পারে না।</li>
 </ul>
-<p>গুগল ও GitHub তাদের নিজস্ব নীতিতে বর্ণিত সুরক্ষাব্যবস্থা মেনে ইউরোপীয় অর্থনৈতিক অঞ্চলের বাইরেও তথ্য প্রক্রিয়া করতে পারে।</p>
+<p>GitHub তার নিজস্ব নীতিতে বর্ণিত সুরক্ষাব্যবস্থা মেনে ইউরোপীয় অর্থনৈতিক অঞ্চলের বাইরেও তথ্য প্রক্রিয়া করতে পারে। এই সাইটের ফন্ট আমাদের নিজস্ব সার্ভার থেকেই আসে, তাই কোনো ফন্ট সেবা আপনার ভিজিট দেখতে পায় না।</p>
 
 <h2>আমরা যা করি না</h2>
 <ul>
@@ -263,7 +261,7 @@ BN["cookies"] = f"""
 </tbody></table></div>
 
 <h2>অন্য প্রতিষ্ঠান</h2>
-<p>পাতাটি Google Fonts থেকে একটি ফন্ট আনে। এতে কোনো কুকি বসে না, তবে গুগল আপনার IP ঠিকানা পায় (দেখুন <a href="../privacy/">গোপনীয়তা নীতি</a>)। অ্যাপ ডাউনলোড বা সোর্স কোড দেখতে GitHub-এ গেলে GitHub নিজস্ব কুকি বসাতে পারে, যা <a href="https://docs.github.com/en/site-policy/privacy-policies/github-cookies">GitHub-এর কুকি নীতিতে</a> বর্ণিত।</p>
+<p>পাতার সব ফন্ট ও ফাইল আমাদের নিজস্ব সার্ভার থেকেই আসে; পাতা খোলার সময় অন্য কোনো প্রতিষ্ঠানের সঙ্গে যোগাযোগ হয় না, শুধু আমাদের নিজস্ব ডাউনলোড-গণনা না পাওয়া গেলে GitHub থেকে সংখ্যাটি আনা হয়। অ্যাপ ডাউনলোড বা সোর্স কোড দেখতে GitHub-এ গেলে GitHub নিজস্ব কুকি বসাতে পারে, যা <a href="https://docs.github.com/en/site-policy/privacy-policies/github-cookies">GitHub-এর কুকি নীতিতে</a> বর্ণিত।</p>
 
 <h2>মুছে ফেলা</h2>
 <p>ব্রাউজারের সেটিংসে এই ওয়েবসাইটের ডেটা মুছে ফেললে সাইটের রাখা সবকিছু মুছে যাবে। সাইটটি তখন শুধু তার স্বাভাবিক সেটিংসে ফিরে যাবে।</p>
@@ -346,7 +344,7 @@ def build(lang, page):
 <link rel="alternate" hreflang="x-default" href="{SITE}{url('en', page)}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/site.css?v=4">
+<link rel="stylesheet" href="/site.css?v=5">
 <style>{STYLE}</style>
 </head>
 <body>

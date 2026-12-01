@@ -129,6 +129,9 @@ def main():
     for en, bn_text in ATTRS.items():
         page = page.replace(f'"{en}"', f'"{bn_text}"')
     out = relink(page) + relink_scripts(scripts)
+    out = out.replace("/og-en.png", "/og-bn.png").replace(
+        "Type Bangla on your Mac, the Bijoy way. The keys h f Q V f type বাংলা.",
+        "ম্যাকে বিজয় লেআউটে বাংলা লিখুন। h f Q V f চাপলে লেখা হয় বাংলা।")
     for legal in ("privacy", "terms", "cookies"):
         out = out.replace(f'href="/{legal}/"', f'href="/bn/{legal}/"')
     OUT.parent.mkdir(parents=True, exist_ok=True)
