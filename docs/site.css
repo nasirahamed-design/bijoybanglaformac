@@ -474,3 +474,9 @@ html[lang="bn"] .uninstall li::before { content: counter(un, bengali); }
   .kb-font select { height: 42px; font-size: 17px; }
   .kb-stage.full .kb-font { display: none; }
 }
+
+/* Printable layout link, centred under the keyboard */
+.kb-pdf-row { margin: 22px 0 0; text-align: center; }
+.kb-pdf-row .kb-pdf { margin: 0; }
+.kb-font { margin-left: auto; }
+@media (max-width: 640px) { .kb-font { margin-left: 0; } }

@@ -346,7 +346,7 @@ def build(lang, page):
 <link rel="alternate" hreflang="x-default" href="{SITE}{url('en', page)}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/site.css?v=6">
+<link rel="stylesheet" href="/site.css?v=7">
 <style>{STYLE}</style>
 </head>
 <body>

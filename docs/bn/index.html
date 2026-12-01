@@ -714,7 +714,7 @@ html[lang="bn"] .hk-chips button { font-family: "Noto Sans Bengali", "Kohinoor B
 .foot-links { display: flex; flex-wrap: wrap; gap: 6px 22px; }
 html[lang="bn"] .kb-out, html[lang="bn"] .mode .mode-note, html[lang="bn"] .mode li, html[lang="bn"] .releases .rel-date { font-family: "Noto Sans Bengali", "Kohinoor Bangla", -apple-system, sans-serif; }
 </style>
-<link rel="stylesheet" href="../site.css?v=6">
+<link rel="stylesheet" href="../site.css?v=7">
 </head>
 <body>
 <div class="stick" aria-hidden="true" inert>
@@ -794,9 +794,7 @@ html[lang="bn"] .kb-out, html[lang="bn"] .mode .mode-note, html[lang="bn"] .mode
     <div class="kb-tools">
       <button type="button" class="shift-toggle" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 3.5 12.5H8V20h8v-7.5h4.5z"/></svg><span>Shift</span></button>
       <button type="button" class="kb-lang" aria-pressed="false" title="Esc"><span class="cur">বাংলা</span><kbd>Esc</kbd></button>
-      <output class="kb-out" aria-live="polite"></output>
       <label class="kb-font"><span data-i18n="kbFont">ফন্ট</span><select aria-label="ফন্ট"></select></label>
-      <a class="kb-pdf" href="/Bijoy-Keyboard-Layout.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M7 14h10v7H7z"/></svg><span data-i18n="layoutPdf">প্রিন্টযোগ্য লেআউট (PDF)</span></a>
       <button type="button" class="kb-sound" aria-pressed="false" aria-label="কী-এর শব্দ" title="কী-এর শব্দ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="wave" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/><path class="mute" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
       <button type="button" class="kb-save" aria-label="টেক্সট ফাইল হিসেবে সেভ করুন"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg><span class="lbl-save" data-i18n="kbSave">সেভ করুন</span><span class="lbl-saved" data-i18n="kbSaved" hidden>সেভ হয়েছে</span></button>
       <button type="button" class="kb-full"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span class="on-computer" data-i18n="kbWindow">পূর্ণ উইন্ডো</span><span class="on-phone" data-i18n="kbFull">পূর্ণ স্ক্রিন</span></button>
@@ -806,6 +804,7 @@ html[lang="bn"] .kb-out, html[lang="bn"] .mode .mode-note, html[lang="bn"] .mode
     <textarea class="kb-pad" lang="bn" rows="2" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" inputmode="text" aria-label="বিজয় কী দিয়ে টাইপ করুন"></textarea>
     <div class="kb" lang="bn" role="group" aria-label="বিজয় কীবোর্ড লেআউট"></div>
     </div>
+    <p class="kb-pdf-row"><a class="kb-pdf" href="/Bijoy-Keyboard-Layout.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M7 14h10v7H7z"/></svg><span data-i18n="layoutPdf">প্রিন্টযোগ্য লেআউট (PDF)</span></a></p>
   </div>
 </section>
 
@@ -1313,7 +1312,7 @@ window.phoneEdit = function (now, was, fixedLen) {
       ? (pageBn ? 'ইংরেজিতে টাইপ করুন - বাংলায় ফিরতে Esc চাপুন' : 'Type in English - press Esc to switch back to Bangla')
       : (pageBn ? 'এখানে ক্লিক করে বিজয় কী-তে টাইপ করুন - ইংরেজিতে যেতে Esc চাপুন' : 'Click here and type with the Bijoy keys - press Esc for English');
   }
-  function show(name, ch) { out.innerHTML = esc(name) + (ch ? ' <b lang="' + (english ? 'en' : 'bn') + '">' + esc(ch) + '</b>' : ''); }
+  function show(name, ch) { if (!out) return; out.innerHTML = esc(name) + (ch ? ' <b lang="' + (english ? 'en' : 'bn') + '">' + esc(ch) + '</b>' : ''); }
   function flash(el) {
     if (!el) return;
     (el.forEach ? el : [el]).forEach(function (e) { e.classList.add('hit'); setTimeout(function () { e.classList.remove('hit'); }, 160); });
