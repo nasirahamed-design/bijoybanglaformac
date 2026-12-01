@@ -714,7 +714,7 @@ html[lang="bn"] .hk-chips button { font-family: "Noto Sans Bengali", "Kohinoor B
 .foot-links { display: flex; flex-wrap: wrap; gap: 6px 22px; }
 html[lang="bn"] .kb-out, html[lang="bn"] .mode .mode-note, html[lang="bn"] .mode li, html[lang="bn"] .releases .rel-date { font-family: "Noto Sans Bengali", "Kohinoor Bangla", -apple-system, sans-serif; }
 </style>
-<link rel="stylesheet" href="../site.css?v=7">
+<link rel="stylesheet" href="../site.css?v=8">
 </head>
 <body>
 <div class="stick" aria-hidden="true" inert>
@@ -792,14 +792,18 @@ html[lang="bn"] .kb-out, html[lang="bn"] .mode .mode-note, html[lang="bn"] .mode
     <p class="lead" data-i18n="layoutLead">নিজের কীবোর্ড দিয়ে বক্সে টাইপ করুন, অথবা নিচের কী-তে চাপুন। প্রতিটি কী-এর দ্বিতীয় অক্ষর দেখতে Shift চেপে ধরুন। বাংলা ও ইংরেজির মধ্যে বদলাতে Esc চাপুন।</p>
     <div class="kb-stage">
     <div class="kb-tools">
-      <button type="button" class="shift-toggle" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 3.5 12.5H8V20h8v-7.5h4.5z"/></svg><span>Shift</span></button>
-      <button type="button" class="kb-lang" aria-pressed="false" title="Esc"><span class="cur">বাংলা</span><kbd>Esc</kbd></button>
-      <label class="kb-font"><span data-i18n="kbFont">ফন্ট</span><select aria-label="ফন্ট"></select></label>
-      <button type="button" class="kb-sound" aria-pressed="false" aria-label="কী-এর শব্দ" title="কী-এর শব্দ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="wave" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/><path class="mute" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
-      <button type="button" class="kb-save" aria-label="টেক্সট ফাইল হিসেবে সেভ করুন"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg><span class="lbl-save" data-i18n="kbSave">সেভ করুন</span><span class="lbl-saved" data-i18n="kbSaved" hidden>সেভ হয়েছে</span></button>
-      <button type="button" class="kb-full"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span class="on-computer" data-i18n="kbWindow">পূর্ণ উইন্ডো</span><span class="on-phone" data-i18n="kbFull">পূর্ণ স্ক্রিন</span></button>
-      <button type="button" class="kb-screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="19" height="14" rx="2"/><path d="M8 21h8M7 9V7.5h2.5M17 9V7.5h-2.5M7 13v1.5h2.5M17 13v1.5h-2.5"/></svg><span data-i18n="kbScreen">পূর্ণ স্ক্রিন</span></button>
-      <button type="button" class="kb-close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span data-i18n="kbClose">বন্ধ করুন</span></button>
+      <div class="kb-tools-a">
+        <button type="button" class="shift-toggle" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 3.5 12.5H8V20h8v-7.5h4.5z"/></svg><span>Shift</span></button>
+        <button type="button" class="kb-lang" aria-pressed="false" title="Esc"><span class="cur">বাংলা</span><kbd>Esc</kbd></button>
+        <label class="kb-font"><span data-i18n="kbFont">ফন্ট</span><select aria-label="ফন্ট"></select></label>
+      </div>
+      <div class="kb-tools-b">
+        <button type="button" class="kb-sound" aria-pressed="false" aria-label="কী-এর শব্দ" title="কী-এর শব্দ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="wave" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/><path class="mute" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
+        <button type="button" class="kb-save" aria-label="টেক্সট ফাইল হিসেবে সেভ করুন"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg><span class="lbl-save" data-i18n="kbSave">সেভ করুন</span><span class="lbl-saved" data-i18n="kbSaved" hidden>সেভ হয়েছে</span></button>
+        <button type="button" class="kb-full"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span class="on-computer" data-i18n="kbWindow">পূর্ণ উইন্ডো</span><span class="on-phone" data-i18n="kbFull">পূর্ণ স্ক্রিন</span></button>
+        <button type="button" class="kb-screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="19" height="14" rx="2"/><path d="M8 21h8M7 9V7.5h2.5M17 9V7.5h-2.5M7 13v1.5h2.5M17 13v1.5h-2.5"/></svg><span data-i18n="kbScreen">পূর্ণ স্ক্রিন</span></button>
+        <button type="button" class="kb-close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span data-i18n="kbClose">বন্ধ করুন</span></button>
+      </div>
     </div>
     <textarea class="kb-pad" lang="bn" rows="2" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" inputmode="text" aria-label="বিজয় কী দিয়ে টাইপ করুন"></textarea>
     <div class="kb" lang="bn" role="group" aria-label="বিজয় কীবোর্ড লেআউট"></div>
@@ -1610,7 +1614,8 @@ window.phoneEdit = function (now, was, fixedLen) {
 })();
 
 // Font menu for the keyboard: free Bangla Unicode fonts (SIL Open Font License,
-// fonts/bn/OFL.txt), served from this site and loaded only when chosen
+// fonts/bn/OFL.txt; Likhan, Ani and Mukti under the GNU GPL, fonts/bn/GPL-fonts.txt),
+// served from this site and loaded only when chosen
 (function () {
   var sel = document.querySelector('.kb-font select'), stage = document.querySelector('.kb-stage');
   if (!sel || !stage) return;
@@ -1618,26 +1623,42 @@ window.phoneEdit = function (now, was, fixedLen) {
   var BENGALI = 'U+0951-0952, U+0964-0965, U+0980-09FE, U+1CD0-1CFA, U+200C-200D, U+20B9, U+25CC, U+A8F1';
   // [id, name, files: [weight, file]]; '100 900' = one variable file for every weight
   var FONTS = [
-    ['noto', 'Noto Sans Bengali', null],
-    ['noto-serif', 'Noto Serif Bengali', [['100 900', 'noto-serif-bengali.woff2']]],
-    ['hind', 'Hind Siliguri', [['400', 'hind-siliguri-400.woff2'], ['700', 'hind-siliguri-700.woff2']]],
-    ['anek', 'Anek Bangla', [['100 900', 'anek-bangla.woff2']]],
-    ['baloo', 'Baloo Da 2', [['400 800', 'baloo-da-2.woff2']]],
-    ['tiro', 'Tiro Bangla', [['400', 'tiro-bangla-400.woff2']]],
-    ['atma', 'Atma', [['400', 'atma-400.woff2'], ['700', 'atma-700.woff2']]],
-    ['mina', 'Mina', [['400', 'mina-400.woff2'], ['700', 'mina-700.woff2']]],
-    ['galada', 'Galada', [['400', 'galada-400.woff2']]],
-    ['device', bn ? 'ডিভাইসের নিজস্ব ফন্ট' : 'Your device’s font', null]
+    [bn ? 'সাধারণ' : 'Everyday', [
+      ['noto', 'Noto Sans Bengali', null],
+      ['kalpurush', 'Kalpurush', [['100 900', 'kalpurush.woff2']]],
+      ['hind', 'Hind Siliguri', [['400', 'hind-siliguri-400.woff2'], ['700', 'hind-siliguri-700.woff2']]],
+      ['mukti', 'Mukti', [['100 900', 'mukti.woff2']]],
+      ['anek', 'Anek Bangla', [['100 900', 'anek-bangla.woff2']]]
+    ]],
+    [bn ? 'বইয়ের মতো' : 'Book style', [
+      ['noto-serif', 'Noto Serif Bengali', [['100 900', 'noto-serif-bengali.woff2']]],
+      ['tiro', 'Tiro Bangla', [['100 900', 'tiro-bangla-400.woff2']]]
+    ]],
+    [bn ? 'নকশাদার' : 'Stylish', [
+      ['alkatra', 'Alkatra', [['400 700', 'alkatra.woff2']]],
+      ['ani', 'Ani', [['100 900', 'ani.woff2']]],
+      ['likhan', 'Likhan', [['100 900', 'likhan.woff2']]],
+      ['galada', 'Galada', [['100 900', 'galada-400.woff2']]],
+      ['atma', 'Atma', [['400', 'atma-400.woff2'], ['700', 'atma-700.woff2']]],
+      ['mina', 'Mina', [['400', 'mina-400.woff2'], ['700', 'mina-700.woff2']]],
+      ['baloo', 'Baloo Da 2', [['400 800', 'baloo-da-2.woff2']]]
+    ]],
+    [bn ? 'অন্যান্য' : 'Other', [
+      ['device', bn ? 'ডিভাইসের নিজস্ব ফন্ট' : 'Your device’s font', null]
+    ]]
   ];
-  var loaded = {};
-  FONTS.forEach(function (f) {
-    var o = document.createElement('option');
-    o.value = f[0];
-    o.textContent = f[1];
-    sel.appendChild(o);
+  var ALL = [];
+  FONTS.forEach(function (g) {
+    var og = document.createElement('optgroup'); og.label = g[0];
+    g[1].forEach(function (f) {
+      ALL.push(f);
+      var o = document.createElement('option'); o.value = f[0]; o.textContent = f[1]; og.appendChild(o);
+    });
+    sel.appendChild(og);
   });
+  var loaded = {};
   function use(id) {
-    var f = FONTS.filter(function (x) { return x[0] === id; })[0] || FONTS[0];
+    var f = ALL.filter(function (x) { return x[0] === id; })[0] || ALL[0];
     var family = '"Noto Sans Bengali"';
     if (f[0] === 'device') family = '"Kohinoor Bangla", "Bangla MN", "Bangla Sangam MN", "Nirmala UI", "Vrinda", sans-serif';
     else if (f[2]) {

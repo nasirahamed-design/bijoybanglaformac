@@ -125,7 +125,7 @@ EN["terms"] = f"""
 <p>This is an independent project. It is not affiliated with, endorsed by or connected to Ananda Computers. “Bijoy” is a trademark of its respective owner and is used here only to describe the keyboard layout. Apple, Mac and macOS are trademarks of Apple Inc.</p>
 
 <h2>Other people’s work</h2>
-<p>Some parts of the site come from others under their own licences, including the Noto Sans Bengali font (SIL Open Font License), the Avro phonetic rules (Mozilla Public License 1.1) and the Bangla word list (GNU GPL version 2). Links to other websites are provided for convenience; we are not responsible for their content.</p>
+<p>Some parts of the site come from others under their own licences, including the Bangla fonts (SIL Open Font License; Likhan, Ani and Mukti under the GNU GPL), the Avro phonetic rules (Mozilla Public License 1.1) and the Bangla word list (GNU GPL version 2). Links to other websites are provided for convenience; we are not responsible for their content.</p>
 
 <h2>Privacy</h2>
 <p>How we handle information is explained in the <a href="../privacy/">Privacy Policy</a> and the <a href="../cookies/">Cookie Policy</a>.</p>
@@ -235,7 +235,7 @@ BN["terms"] = f"""
 <p>এটি একটি স্বতন্ত্র প্রকল্প। আনন্দ কম্পিউটার্সের সঙ্গে এর কোনো সম্পর্ক বা অনুমোদন নেই। ‘বিজয়’ এর স্বত্বাধিকারীর ট্রেডমার্ক, এখানে শুধু কীবোর্ড লেআউটটি বোঝাতে ব্যবহৃত। Apple, Mac ও macOS হলো Apple Inc.-এর ট্রেডমার্ক।</p>
 
 <h2>অন্যদের কাজ</h2>
-<p>সাইটের কিছু অংশ অন্যদের তৈরি, তাদের নিজস্ব লাইসেন্সে: Noto Sans Bengali ফন্ট (SIL Open Font License), অভ্র ফোনেটিক নিয়ম (Mozilla Public License 1.1) ও বাংলা শব্দতালিকা (GNU GPL সংস্করণ ২)। অন্য ওয়েবসাইটের লিংক সুবিধার জন্য দেওয়া; সেগুলোর বিষয়বস্তুর দায় আমাদের নয়।</p>
+<p>সাইটের কিছু অংশ অন্যদের তৈরি, তাদের নিজস্ব লাইসেন্সে: বাংলা ফন্টগুলো (SIL Open Font License; Likhan, Ani ও Mukti GNU GPL-এ), অভ্র ফোনেটিক নিয়ম (Mozilla Public License 1.1) ও বাংলা শব্দতালিকা (GNU GPL সংস্করণ ২)। অন্য ওয়েবসাইটের লিংক সুবিধার জন্য দেওয়া; সেগুলোর বিষয়বস্তুর দায় আমাদের নয়।</p>
 
 <h2>গোপনীয়তা</h2>
 <p>আমরা কীভাবে তথ্য ব্যবহার করি, তা <a href="../privacy/">গোপনীয়তা নীতি</a> ও <a href="../cookies/">কুকি নীতিতে</a> ব্যাখ্যা করা আছে।</p>
@@ -346,7 +346,7 @@ def build(lang, page):
 <link rel="alternate" hreflang="x-default" href="{SITE}{url('en', page)}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/site.css?v=7">
+<link rel="stylesheet" href="/site.css?v=8">
 <style>{STYLE}</style>
 </head>
 <body>

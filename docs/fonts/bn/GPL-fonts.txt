@@ -1,0 +1,14 @@
+Likhan, Ani and Mukti (keyboard font menu)
+
+likhan.woff2 - Likhan by Deepayan Sarkar. GNU General Public License version 2 or later.
+ani.woff2    - Ani by Dr. Anirban Mitra. GNU General Public License version 3 or later, with font exception.
+mukti.woff2  - Mukti by the Muktha Bangla Project and Dr. Anirban Mitra. GNU General Public License version 3 or later, with font exception.
+
+Converted to WOFF2 without changing any glyphs. Original sources:
+https://freebangfont.nongnu.org  (Debian package: fonts-beng-extra)
+Licence texts: https://www.gnu.org/licenses/gpl-2.0.html and https://www.gnu.org/licenses/gpl-3.0.html
+
+Font exception (Ani, Mukti): if you create a document which uses this font, and
+embed this font or unaltered portions of this font into the document, this font
+does not by itself cause the resulting document to be covered by the GNU General
+Public License.

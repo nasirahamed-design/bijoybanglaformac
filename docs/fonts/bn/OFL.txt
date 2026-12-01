@@ -9,6 +9,8 @@ hind-siliguri: Copyright (c) 2015 Indian Type Foundry (info@indiantypefoundry.co
 mina: Copyright 2015 The Mina Project Authors, with Reserved Font Name 'Exo' Mina-Bold.ttf: Copyright 2015 The Mina Project Authors, with Reserved Font Name 'Exo'
 noto-serif-bengali: Copyright 2025 The Noto Project Authors (https://github.com/notofonts/bengali)
 tiro-bangla: Copyright 2020 The Indigo Project Authors (https://github.com/TiroTypeworks/Indigo) TiroBangla-Italic.ttf: Copyright 2020 The Indigo Project Authors (https://github.com/TiroTypeworks/Indigo)
+alkatra: Copyright 2022 The Alkatra Project Authors (https://github.com/suman51284/Alkatra) - subset to Bangla for the web
+kalpurush: Copyright (c) 2022, Tanbin Islam Siyam (https://omicronlab.com), with Reserved Font Name Kalpurush - unmodified
 noto-sans-bengali: see ../OFL.txt
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.

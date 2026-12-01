@@ -480,3 +480,31 @@ html[lang="bn"] .uninstall li::before { content: counter(un, bengali); }
 .kb-pdf-row .kb-pdf { margin: 0; }
 .kb-font { margin-left: auto; }
 @media (max-width: 640px) { .kb-font { margin-left: 0; } }
+
+/* Keyboard toolbar: typing controls on the left (Shift, language, font),
+   actions on the right (sound, Save, full window / screen). On narrower
+   screens each group gets its own tidy row; phones get an even grid. */
+.kb-stage .kb-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 16px; }
+.kb-tools-a, .kb-tools-b { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.kb-tools-a .kb-font { margin-left: 4px; }
+.kb-stage:not(.full) .kb-tools button, .kb-stage:not(.full) .kb-font select { height: 42px; box-sizing: border-box; }
+.kb-stage:not(.full) .kb-sound { width: 42px; }
+.kb-stage.full .kb-tools-a, .kb-stage.full .kb-tools-b { display: contents; }
+.kb-stage.full .kb-tools { justify-content: flex-start; }
+@media (max-width: 1000px) {
+  .kb-stage:not(.full) .kb-tools { flex-direction: column; align-items: stretch; }
+  .kb-stage:not(.full) .kb-tools-a, .kb-stage:not(.full) .kb-tools-b { flex-wrap: nowrap; }
+  .kb-stage:not(.full) .kb-tools-a .kb-font { flex: 1; min-width: 0; margin-left: 6px; }
+  .kb-stage:not(.full) .kb-font select { flex: 1; min-width: 0; max-width: none; }
+}
+@media (max-width: 640px) {
+  .kb-stage:not(.full) .kb-tools { gap: 10px; }
+  .kb-stage:not(.full) .kb-tools-a { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .kb-stage:not(.full) .kb-tools-a .kb-font { grid-column: 1 / -1; margin: 0; }
+  .kb-stage:not(.full) .kb-tools-b { display: grid; grid-template-columns: 46px 1fr 1fr; gap: 10px; }
+  .kb-stage:not(.full) .kb-tools-b .kb-save { margin: 0; }
+  .kb-stage:not(.full) .kb-tools button, .kb-stage:not(.full) .kb-font select { height: 46px; }
+  .kb-stage:not(.full) .kb-sound { width: 46px; }
+  .kb-stage:not(.full) .shift-toggle, .kb-stage:not(.full) .kb-lang, .kb-stage:not(.full) .kb-save, .kb-stage:not(.full) .kb-full { justify-content: center; }
+  .kb-stage:not(.full) .kb-font > span { flex: none; }
+}
