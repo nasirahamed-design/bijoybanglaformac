@@ -148,6 +148,7 @@ EN["cookies"] = f"""
 <tr><td><code>lang</code></td><td>Whether you chose English or Bangla</td></tr>
 <tr><td><code>kbSound</code></td><td>Whether key sounds are on for the typing keyboard</td></tr>
 <tr><td><code>hkMode</code></td><td>The typing mode in the question helper: Bijoy, Phonetic or English</td></tr>
+<tr><td><code>kbFont</code></td><td>The font you chose for the typing keyboard</td></tr>
 <tr><td><code>dlCount</code></td><td>The last download count, shown if the live number can’t be loaded</td></tr>
 </tbody></table></div>
 
@@ -257,6 +258,7 @@ BN["cookies"] = f"""
 <tr><td><code>lang</code></td><td>আপনি ইংরেজি না বাংলা বেছে নিয়েছেন</td></tr>
 <tr><td><code>kbSound</code></td><td>টাইপিং কীবোর্ডে কী-এর শব্দ চালু আছে কি না</td></tr>
 <tr><td><code>hkMode</code></td><td>প্রশ্ন-সহায়কে টাইপিং মোড: বিজয়, ফোনেটিক বা ইংরেজি</td></tr>
+<tr><td><code>kbFont</code></td><td>টাইপিং কীবোর্ডের জন্য আপনার বেছে নেওয়া ফন্ট</td></tr>
 <tr><td><code>dlCount</code></td><td>সর্বশেষ ডাউনলোড সংখ্যা, সরাসরি সংখ্যাটি না পাওয়া গেলে দেখানোর জন্য</td></tr>
 </tbody></table></div>
 
@@ -344,7 +346,7 @@ def build(lang, page):
 <link rel="alternate" hreflang="x-default" href="{SITE}{url('en', page)}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/site.css?v=5">
+<link rel="stylesheet" href="/site.css?v=6">
 <style>{STYLE}</style>
 </head>
 <body>

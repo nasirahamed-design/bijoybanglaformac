@@ -40,6 +40,7 @@ ATTRS = {
     "Language": "ভাষা",
     "Bijoy Bangla for Mac, back to the top": "বিজয় বাংলা ফর ম্যাক, পাতার শুরুতে ফিরুন",
     "Menu": "মেনু",
+    "Font": "ফন্ট",
 }
 
 

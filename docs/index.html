@@ -714,7 +714,7 @@ html[lang="bn"] .hk-chips button { font-family: "Noto Sans Bengali", "Kohinoor B
 .foot-links { display: flex; flex-wrap: wrap; gap: 6px 22px; }
 html[lang="bn"] .kb-out, html[lang="bn"] .mode .mode-note, html[lang="bn"] .mode li, html[lang="bn"] .releases .rel-date { font-family: "Noto Sans Bengali", "Kohinoor Bangla", -apple-system, sans-serif; }
 </style>
-<link rel="stylesheet" href="site.css?v=5">
+<link rel="stylesheet" href="site.css?v=6">
 </head>
 <body>
 <div class="stick" aria-hidden="true" inert>
@@ -795,6 +795,7 @@ html[lang="bn"] .kb-out, html[lang="bn"] .mode .mode-note, html[lang="bn"] .mode
       <button type="button" class="shift-toggle" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 3.5 12.5H8V20h8v-7.5h4.5z"/></svg><span>Shift</span></button>
       <button type="button" class="kb-lang" aria-pressed="false" title="Esc"><span class="cur">বাংলা</span><kbd>Esc</kbd></button>
       <output class="kb-out" aria-live="polite"></output>
+      <label class="kb-font"><span data-i18n="kbFont">Font</span><select aria-label="Font"></select></label>
       <a class="kb-pdf" href="/Bijoy-Keyboard-Layout.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M7 14h10v7H7z"/></svg><span data-i18n="layoutPdf">Printable layout (PDF)</span></a>
       <button type="button" class="kb-sound" aria-pressed="false" aria-label="Key sound" title="Key sound"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="wave" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/><path class="mute" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
       <button type="button" class="kb-save" aria-label="Save as a text file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg><span class="lbl-save" data-i18n="kbSave">Save</span><span class="lbl-saved" data-i18n="kbSaved" hidden>Saved</span></button>
@@ -1044,6 +1045,7 @@ window.phoneEdit = function (now, was, fixedLen) {
     q5: 'টাইপ করতে সমস্যা হলে কীভাবে জানাব?', a5: 'কোন কী চেপেছিলেন এবং কোন বাংলা লেখা আশা করেছিলেন, তা লিখে <a href="https://github.com/nasirahamed-design/bijoybanglaformac/issues">GitHub</a>-এ একটি issue খুলুন।',
     foot2: 'এটি একটি স্বতন্ত্র প্রকল্প; আনন্দ কম্পিউটার্সের সঙ্গে এর কোনো সম্পর্ক নেই। ‘বিজয়’ নামটি এর স্বত্বাধিকারীর ট্রেডমার্ক।',
     footGit: 'GitHub-এ সোর্স কোড',
+    kbFont: 'ফন্ট',
     unTitle: 'মত বদলেছেন? আনইনস্টল করা সহজ',
     un1: 'স্ক্রিনের উপরে ডানদিকের ইনপুট মেনুতে ক্লিক করে <b>Uninstall Bijoy Bangla…</b> নির্বাচন করুন',
     un2: 'Uninstall নির্বাচন করে আপনার ম্যাকের পাসওয়ার্ড দিন।',
@@ -1606,6 +1608,61 @@ window.phoneEdit = function (now, was, fixedLen) {
     Object.keys(links).forEach(function (id) { links[id].classList.toggle('here', id === cur); });
   }
   addEventListener('scroll', mark, { passive: true }); mark();
+})();
+
+// Font menu for the keyboard: free Bangla Unicode fonts (SIL Open Font License,
+// fonts/bn/OFL.txt), served from this site and loaded only when chosen
+(function () {
+  var sel = document.querySelector('.kb-font select'), stage = document.querySelector('.kb-stage');
+  if (!sel || !stage) return;
+  var bn = document.documentElement.lang === 'bn';
+  var BENGALI = 'U+0951-0952, U+0964-0965, U+0980-09FE, U+1CD0-1CFA, U+200C-200D, U+20B9, U+25CC, U+A8F1';
+  // [id, name, files: [weight, file]]; '100 900' = one variable file for every weight
+  var FONTS = [
+    ['noto', 'Noto Sans Bengali', null],
+    ['noto-serif', 'Noto Serif Bengali', [['100 900', 'noto-serif-bengali.woff2']]],
+    ['hind', 'Hind Siliguri', [['400', 'hind-siliguri-400.woff2'], ['700', 'hind-siliguri-700.woff2']]],
+    ['anek', 'Anek Bangla', [['100 900', 'anek-bangla.woff2']]],
+    ['baloo', 'Baloo Da 2', [['400 800', 'baloo-da-2.woff2']]],
+    ['tiro', 'Tiro Bangla', [['400', 'tiro-bangla-400.woff2']]],
+    ['atma', 'Atma', [['400', 'atma-400.woff2'], ['700', 'atma-700.woff2']]],
+    ['mina', 'Mina', [['400', 'mina-400.woff2'], ['700', 'mina-700.woff2']]],
+    ['galada', 'Galada', [['400', 'galada-400.woff2']]],
+    ['device', bn ? 'ডিভাইসের নিজস্ব ফন্ট' : 'Your device’s font', null]
+  ];
+  var loaded = {};
+  FONTS.forEach(function (f) {
+    var o = document.createElement('option');
+    o.value = f[0];
+    o.textContent = f[1];
+    sel.appendChild(o);
+  });
+  function use(id) {
+    var f = FONTS.filter(function (x) { return x[0] === id; })[0] || FONTS[0];
+    var family = '"Noto Sans Bengali"';
+    if (f[0] === 'device') family = '"Kohinoor Bangla", "Bangla MN", "Bangla Sangam MN", "Nirmala UI", "Vrinda", sans-serif';
+    else if (f[2]) {
+      family = '"BB ' + f[1] + '"';
+      if (!loaded[f[0]] && window.FontFace && document.fonts) {
+        loaded[f[0]] = true;
+        f[2].forEach(function (w) {
+          var face = new FontFace('BB ' + f[1], 'url(/fonts/bn/' + w[1] + ') format("woff2")', { weight: w[0], unicodeRange: BENGALI, display: 'swap' });
+          document.fonts.add(face); face.load().catch(function () {});
+        });
+      }
+    }
+    stage.style.setProperty('--kb-font', family);
+    sel.value = f[0];
+  }
+  var saved = null;
+  try { saved = localStorage.getItem('kbFont'); } catch (e) {}
+  use(saved || 'noto');
+  sel.addEventListener('change', function () {
+    use(sel.value);
+    try { localStorage.setItem('kbFont', sel.value); } catch (e) {}
+    var pad = stage.querySelector('.kb-pad');
+    if (pad && !window.matchMedia('(hover: none) and (pointer: coarse)').matches) pad.focus({ preventScroll: true });
+  });
 })();
 
 // The Word demo video plays only when on screen, and not at all for reduced motion
