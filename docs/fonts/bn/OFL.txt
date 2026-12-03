@@ -11,6 +11,7 @@ noto-serif-bengali: Copyright 2025 The Noto Project Authors (https://github.com/
 tiro-bangla: Copyright 2020 The Indigo Project Authors (https://github.com/TiroTypeworks/Indigo) TiroBangla-Italic.ttf: Copyright 2020 The Indigo Project Authors (https://github.com/TiroTypeworks/Indigo)
 alkatra: Copyright 2022 The Alkatra Project Authors (https://github.com/suman51284/Alkatra) - subset to Bangla for the web
 kalpurush: Copyright (c) 2022, Tanbin Islam Siyam (https://omicronlab.com), with Reserved Font Name Kalpurush - unmodified
+un-bangla: UN Bangla, copyright UNDP Bangladesh. Designed by Rajon, Unicode by Rashed (IMGN). Version 2.001, unmodified (converted to WOFF2)
 noto-sans-bengali: see ../OFL.txt
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
