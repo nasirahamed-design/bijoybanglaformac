@@ -127,6 +127,26 @@ python3 Scripts/make-bn.py          # writes docs/bn/index.html from the BN stri
 python3 Scripts/make-layout-pdf.py  # writes docs/Bijoy-Keyboard-Layout.pdf (needs weasyprint)
 ```
 
+## Website admin panel
+
+`site/` is a small PHP app (PHP 8.2+) that serves `/`, `/bn/`, `/my-answers.js`,
+`/media/` and the admin panel at `/admin`. The pages in `docs/` stay the source
+of layout and default text; what the admin changes is kept on the server in
+`/var/lib/bijoy-site/content.json` (outside git, with automatic backups), so
+`git pull` never conflicts.
+
+- `site/front.php` - the entry point nginx sends those paths to
+- `site/lib.php` - applies the admin's text, SEO, extra questions, images, notice and fonts
+- `site/admin/` - sign-in, the JSON API and the panel itself
+- `site/setup.php` - creates the admin login or resets its password
+- `Scripts/nginx-bijoy-site.conf` - the nginx location block
+
+Every element with `data-i18n="key"` in `docs/index.html` (and its Bangla
+translation in the BN table) is editable in the panel. Removing the nginx include
+turns the site back into plain files.
+
+Local testing: `php site/setup.php`, then `php -S localhost:8000 -t docs site/dev-server.php`.
+
 ## Third-party code on the website
 
 - `docs/avro-phonetic.js` is **jsAvroPhonetic** v1.1.4 by Rifat Nabi / OmicronLab, used unchanged for the

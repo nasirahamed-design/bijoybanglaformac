@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
 SITE = "https://bijoybanglaformac.com"
 EMAIL = "nasirahamed@gmail.com"
-UPDATED = {"en": "1 December 2026", "bn": "১ ডিসেম্বর ২০২৬"}
+UPDATED = {"en": "7 December 2026", "bn": "৭ ডিসেম্বর ২০২৬"}
 MAIL = f'<a href="mailto:{EMAIL}">{EMAIL}</a>'
 GH = "https://github.com/nasirahamed-design/bijoybanglaformac"
 
@@ -138,7 +138,7 @@ EN["terms"] = f"""
 """
 
 EN["cookies"] = f"""
-<p class="intro">bijoybanglaformac.com uses no cookies: no advertising, analytics or tracking cookies of any kind. That is why you don’t see a cookie banner.</p>
+<p class="intro">bijoybanglaformac.com sets no cookies for visitors: no advertising, analytics or tracking cookies of any kind. That is why you don’t see a cookie banner.</p>
 
 <h2>What the site keeps in your browser</h2>
 <p>To remember a few of your choices, the site uses your browser’s local storage. This stays on your device, is never sent to us, and is kept until you clear it.</p>
@@ -154,6 +154,9 @@ EN["cookies"] = f"""
 
 <h2>Other companies</h2>
 <p>All fonts and files on the page come from our own server; no other company is contacted when the page loads, apart from GitHub for the download count if our own count is unavailable. When you go to GitHub to download the app or view the source code, GitHub may set its own cookies, as described in <a href="https://docs.github.com/en/site-policy/privacy-policies/github-cookies">GitHub’s cookie policy</a>.</p>
+
+<h2>The site administrator</h2>
+<p>The admin panel at /admin, used only by the person who runs this website, sets one session cookie (<code>bbadmin</code>) after signing in. It is strictly necessary for staying signed in, applies only to the admin pages and is deleted when the browser closes or the administrator signs out. Visitors never receive it.</p>
 
 <h2>Clearing it</h2>
 <p>You can remove everything the site has stored by clearing this website’s data in your browser’s settings. The site will simply go back to its normal settings.</p>
@@ -248,7 +251,7 @@ BN["terms"] = f"""
 """
 
 BN["cookies"] = f"""
-<p class="intro">bijoybanglaformac.com কোনো কুকি ব্যবহার করে না: বিজ্ঞাপন, অ্যানালিটিক্স বা ট্র্যাকিং, কোনো ধরনের কুকিই নয়। তাই এখানে কোনো কুকি ব্যানারও দেখবেন না।</p>
+<p class="intro">bijoybanglaformac.com ভিজিটরদের জন্য কোনো কুকি ব্যবহার করে না: বিজ্ঞাপন, অ্যানালিটিক্স বা ট্র্যাকিং, কোনো ধরনের কুকিই নয়। তাই এখানে কোনো কুকি ব্যানারও দেখবেন না।</p>
 
 <h2>ব্রাউজারে সাইটটি যা রাখে</h2>
 <p>আপনার কয়েকটি পছন্দ মনে রাখতে সাইটটি ব্রাউজারের লোকাল স্টোরেজ ব্যবহার করে। এগুলো আপনার ডিভাইসেই থাকে, কখনো আমাদের কাছে পাঠানো হয় না, এবং আপনি মুছে না ফেলা পর্যন্ত থাকে।</p>
@@ -264,6 +267,9 @@ BN["cookies"] = f"""
 
 <h2>অন্য প্রতিষ্ঠান</h2>
 <p>পাতার সব ফন্ট ও ফাইল আমাদের নিজস্ব সার্ভার থেকেই আসে; পাতা খোলার সময় অন্য কোনো প্রতিষ্ঠানের সঙ্গে যোগাযোগ হয় না, শুধু আমাদের নিজস্ব ডাউনলোড-গণনা না পাওয়া গেলে GitHub থেকে সংখ্যাটি আনা হয়। অ্যাপ ডাউনলোড বা সোর্স কোড দেখতে GitHub-এ গেলে GitHub নিজস্ব কুকি বসাতে পারে, যা <a href="https://docs.github.com/en/site-policy/privacy-policies/github-cookies">GitHub-এর কুকি নীতিতে</a> বর্ণিত।</p>
+
+<h2>সাইট পরিচালক</h2>
+<p>/admin-এর অ্যাডমিন প্যানেল শুধু এই ওয়েবসাইটের পরিচালক ব্যবহার করেন। সাইন ইন করার পর এটি একটি সেশন কুকি (<code>bbadmin</code>) বসায়, যা সাইন ইন অবস্থায় থাকার জন্য অপরিহার্য, শুধু অ্যাডমিন পাতাগুলোর জন্য প্রযোজ্য, এবং ব্রাউজার বন্ধ করলে বা সাইন আউট করলে মুছে যায়। সাধারণ ভিজিটররা এটি কখনো পান না।</p>
 
 <h2>মুছে ফেলা</h2>
 <p>ব্রাউজারের সেটিংসে এই ওয়েবসাইটের ডেটা মুছে ফেললে সাইটের রাখা সবকিছু মুছে যাবে। সাইটটি তখন শুধু তার স্বাভাবিক সেটিংসে ফিরে যাবে।</p>
@@ -346,7 +352,7 @@ def build(lang, page):
 <link rel="alternate" hreflang="x-default" href="{SITE}{url('en', page)}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/site.css?v=8">
+<link rel="stylesheet" href="/site.css?v=12">
 <style>{STYLE}</style>
 </head>
 <body>

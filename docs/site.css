@@ -508,3 +508,100 @@ html[lang="bn"] .uninstall li::before { content: counter(un, bengali); }
   .kb-stage:not(.full) .shift-toggle, .kb-stage:not(.full) .kb-lang, .kb-stage:not(.full) .kb-save, .kb-stage:not(.full) .kb-full { justify-content: center; }
   .kb-stage:not(.full) .kb-font > span { flex: none; }
 }
+
+/* ==========================================================================
+   2026-12 refresh: one-line headline, larger shield, footer, accessibility
+   ========================================================================== */
+.skip { position: absolute; left: 16px; top: -100px; z-index: 100; padding: 12px 18px; border-radius: 12px; background: var(--ink); color: var(--paper); font: 600 16px var(--sans); text-decoration: none; }
+.skip:focus { top: 12px; }
+.vh { position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+main:focus { outline: none; }
+:where(a, button, select, textarea, input, summary, [tabindex]):focus-visible { outline: 3px solid color-mix(in srgb, var(--green) 70%, transparent); outline-offset: 2px; }
+
+/* Header logo a little larger */
+.brand .logo { width: 132px; }
+@media (max-width: 640px) { .brand .logo { width: 112px; } }
+
+/* Headline: one line at every width (its size is set by a small script) */
+.hero h1, :root:not([data-theme="dark"]) .hero h1, :root[lang="bn"] .hero h1, :root[lang="bn"]:not([data-theme="dark"]) .hero h1 {
+  max-width: none; white-space: nowrap; text-wrap: nowrap; min-height: 1.25em; line-height: 1.2; }
+.hero > div:first-child { width: 100%; }
+@media (max-width: 640px) { .hero h1, :root[lang="bn"] .hero h1 { letter-spacing: -.02em; } }
+
+/* The green shield: a proper badge above the trust line */
+.hero .trust .shield { display: grid; place-items: center; width: 68px; height: 68px; margin: 0 auto 14px; border-radius: 50%;
+  background: var(--mint); color: var(--green); box-shadow: 0 0 0 8px color-mix(in srgb, var(--mint) 45%, transparent); }
+.hero .trust .shield svg, .hero .trust svg { display: block; width: 36px; height: 36px; margin: 0; padding: 0; background: none; color: var(--green); }
+:root[data-theme="dark"] .hero .trust .shield { background: color-mix(in srgb, var(--green) 22%, transparent); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .hero .trust .shield { background: color-mix(in srgb, var(--green) 22%, transparent); } }
+@media (max-width: 640px) {
+  .hero .trust .shield { width: 58px; height: 58px; margin-bottom: 12px; box-shadow: 0 0 0 6px color-mix(in srgb, var(--mint) 45%, transparent); }
+  .hero .trust .shield svg, .hero .trust svg { width: 31px; height: 31px; }
+}
+
+/* Typing rules: on phones the keys sit under the explanation, not squeezed beside it */
+@media (max-width: 640px) {
+  .rule { grid-template-columns: 1fr; gap: 8px; }
+  .rule .what { gap: 14px; }
+  .rule kbd { justify-self: start; margin-left: calc(2.6em * 26 / 18.5 + 14px); }
+}
+
+/* Keyboard space bar label: enough contrast on the mint key */
+.kb-phone .act-space .word { color: #4a4a4f; }
+
+/* Footer: brand, three columns of links, then the small print and visit counts */
+footer.site { padding: 64px 0 40px; }
+footer.site .wrap { display: block; }
+.foot-grid { display: grid; grid-template-columns: 1.4fr repeat(3, 1fr); gap: 40px; padding-bottom: 36px; border-bottom: 1px solid var(--line); }
+.foot-brand .foot-logo { display: inline-block; }
+.foot-brand img { display: block; width: 104px; height: auto; }
+.foot-brand p { margin: 14px 0 0; max-width: 26em; color: var(--muted); font-size: 15px; line-height: 1.55; }
+.foot-col h2 { margin: 0 0 14px; font: 600 14px/1.3 var(--sans); color: var(--ink); text-align: left; letter-spacing: 0; }
+.foot-col ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+.foot-col a { color: var(--muted); text-decoration: none; font-size: 15px; }
+.foot-col a:hover { color: var(--green); text-decoration: underline; }
+.foot-base { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 18px 40px; padding-top: 28px; }
+.foot-base p { margin: 0; max-width: 46em; color: var(--muted); font-size: 13.5px; line-height: 1.6; }
+.foot-base .stats { flex-basis: auto; margin: 0; }
+html[lang="bn"] .foot-col h2, html[lang="bn"] .foot-col a, html[lang="bn"] .foot-brand p, html[lang="bn"] .foot-base p { font-family: "Noto Sans Bengali", "Kohinoor Bangla", var(--sans); }
+@media (max-width: 900px) { .foot-grid { grid-template-columns: repeat(3, 1fr); } .foot-brand { grid-column: 1 / -1; } }
+@media (max-width: 640px) {
+  footer.site { padding: 48px 0 calc(32px + env(safe-area-inset-bottom)); }
+  .foot-grid { grid-template-columns: 1fr 1fr; gap: 32px 20px; }
+  .foot-col h2 { font-size: 16px; }
+  .foot-col ul { gap: 4px; }
+  .foot-col a { display: block; padding: 8px 0; font-size: 17px; }
+  .foot-base { flex-direction: column; }
+  .foot-base p { font-size: 15px; }
+}
+.top-hero { position: relative; }
+.top-hero svg.wave { display: none; }
+@media (min-width: 1000px) { .hero .trust .shield { width: 80px; height: 80px; margin-bottom: 18px; } .hero .trust .shield svg { width: 42px; height: 42px; } }
+@media (max-width: 360px) { nav.site a, nav.site a:last-child { font-size: 15px; padding-left: 4px; padding-right: 4px; } }
+@media (min-width: 761px) { nav.site a { font-size: 15px; } }
+
+/* Notice banner, switched on in the admin panel */
+.site-notice { background: var(--mint); color: var(--green-deep); }
+.site-notice.warning { background: #FFF4D6; color: #5C4200; }
+.site-notice.success { background: var(--green); color: #fff; }
+.site-notice p { margin: 0; padding: 12px 0; text-align: center; font-size: 15.5px; line-height: 1.5; }
+.site-notice a { color: inherit; font-weight: 600; text-decoration: underline; }
+html[lang="bn"] .site-notice p { font-family: "Noto Sans Bengali", "Kohinoor Bangla", var(--sans); }
+@media (max-width: 640px) { .site-notice p { font-size: 17px; text-align: left; } }
+/* The back-to-top button lives in the footer now; keep its arrow visible */
+footer.site .to-top, footer.site .to-top:hover { color: var(--paper); text-decoration: none; }
+:root[data-theme="dark"] footer.site .to-top { color: #000; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) footer.site .to-top { color: #000; } }
+
+/* Language switch in the floating menu, beside the menu button (phones and tablets) */
+.stick-lang { display: none; }
+@media (max-width: 1000px) {
+  .stick-lang { display: flex; flex: none; height: 46px; padding: 4px; gap: 2px; }
+  .stick-lang button { min-width: 44px; height: 38px; padding: 0 12px; font-size: 15px; border-radius: 999px; }
+  .stick-lang button[lang="bn"] { font-family: "Noto Sans Bengali", "Kohinoor Bangla", var(--sans); }
+}
+@media (max-width: 640px) {
+  .stick-lang { margin-left: auto; }
+  .stick-menu { margin-left: 0; }
+  .stick-in { gap: 8px; }
+}

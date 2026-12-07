@@ -382,6 +382,7 @@
   var launcher = document.createElement('button');
   launcher.type = 'button'; launcher.className = 'hk-open'; launcher.setAttribute('aria-expanded', 'false');
   launcher.innerHTML = CHAT + '<span>' + T.open + '</span>';
+  launcher.setAttribute('aria-label', T.open);
   var box = document.createElement('div');
   box.className = 'hk-box'; box.hidden = true; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', T.title);
   box.innerHTML = '<div class="hk-head"><picture class="hk-logo"><source srcset="' + (PAGE_BN ? '/logo-bn-dark.svg' : '/logo-dark.svg') + '" media="(prefers-color-scheme: dark)"><img src="' + (PAGE_BN ? '/logo-bn.svg' : '/logo.svg') + '" alt="" width="58" height="36"></picture><div><b>' + T.title + '</b><small>' + T.sub + '</small></div>' +

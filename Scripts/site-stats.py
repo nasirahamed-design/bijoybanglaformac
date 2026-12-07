@@ -187,7 +187,13 @@ def main():
             fresh_chat.pop(oldest)
     chat.update(fresh_chat)
     write_json(a.chat, chat)
-    os.chmod(a.chat, 0o600)
+    # Private: readable only by root and the web server's group (the admin panel shows it)
+    os.chmod(a.chat, 0o640)
+    try:
+        import grp
+        os.chown(a.chat, -1, grp.getgrnam("www-data").gr_gid)
+    except (KeyError, PermissionError, ImportError):
+        pass
 
     try:
         with open(a.out) as f:

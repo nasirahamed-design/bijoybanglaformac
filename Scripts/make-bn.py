@@ -40,6 +40,9 @@ ATTRS = {
     "Language": "ভাষা",
     "Bijoy Bangla for Mac, back to the top": "বিজয় বাংলা ফর ম্যাক, পাতার শুরুতে ফিরুন",
     "Menu": "মেনু",
+    "Product": "অ্যাপ",
+    "Help": "সহায়তা",
+    "Legal": "আইনি তথ্য",
     "Font": "ফন্ট",
 }
 
@@ -112,14 +115,14 @@ def main():
     page = page.replace('<meta property="og:locale" content="en_GB">\n<meta property="og:locale:alternate" content="bn_BD">',
                         '<meta property="og:locale" content="bn_BD">\n<meta property="og:locale:alternate" content="en_GB">', 1)
     # Headline and trust line as plain Bangla text for readers without JavaScript
-    l1, l2 = HEAD["head1"]
+    # Headline and trust line as plain Bangla text for readers without JavaScript
+    # (the headline is one line; its words come from the heroTitle string)
+    bn_head = re.search(r"heroTitle: '([^']*)'", scripts).group(1)
     page = re.sub(r'(<h1 class="tw" id="twHead" aria-label=")[^"]*("><span class="tw-ghost" aria-hidden="true">).*?(</span>)',
-                  lambda m: m.group(1) + f"{l1} {l2}" + m.group(2) + f"{l1}<br>{l2}" + m.group(3), page, count=1, flags=re.S)
-    trust = re.search(r"trust: '([^']*)'\n    }\n  };", scripts) or re.search(r"bn: \{\s*head: \[[^\]]*\],\s*trust: '([^']*)'", scripts)
-    if trust:
-        t = trust.group(1)
-        page = re.sub(r'(<span class="tw" id="twTrust" aria-label=")[^"]*("><span class="tw-ghost" aria-hidden="true">)[^<]*(</span>)',
-                      lambda m: m.group(1) + t + m.group(2) + t + m.group(3), page, count=1)
+                  lambda m: m.group(1) + bn_head + m.group(2) + bn_head + m.group(3), page, count=1, flags=re.S)
+    t = re.search(r"trustSr: '([^']*)'", scripts).group(1)
+    page = re.sub(r'(<span class="tw" id="twTrust" aria-hidden="true">)(<span class="tw-ghost" aria-hidden="true">)[^<]*(</span>)',
+                  lambda m: m.group(1) + m.group(2) + t + m.group(3), page, count=1)
 
     # The Bangla logo (বিজয় বাংলা / ফর ম্যাক): in the header, the floating bar and the chat
     bn_logo = (ROOT / "Branding/logo-bn-currentcolor.svg").read_text(encoding="utf-8")
