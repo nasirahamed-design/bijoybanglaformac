@@ -605,3 +605,5 @@ footer.site .to-top, footer.site .to-top:hover { color: var(--paper); text-decor
   .stick-menu { margin-left: 0; }
   .stick-in { gap: 8px; }
 }
+/* Phones: the chat fills the whole width, whatever the phone's size */
+@media (max-width: 640px) { .hk-box { left: 0; right: 0; width: 100%; max-width: none; } }
