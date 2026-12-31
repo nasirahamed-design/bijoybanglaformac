@@ -1,0 +1,396 @@
+/* Bijoy Bangla for Mac - "keycap" theme (December 2026)
+   Loaded after site.css. Remove its <link> to go back to the previous look.
+
+   The top of the page (menu, headline, download and the keyboard) sits on one
+   teal-to-forest green stage with faded Bangla letters behind it. The headline is
+   written in a white text box with a red cursor; a sun and a red price tag say
+   "free". Buttons and cards are keycaps: flat faces with a solid bottom edge.
+   The keyboard: white letter keys, yellow keys for vowel signs, red for the key
+   being pressed, on a dark slate base. */
+
+:root {
+  --teal: #13A386;
+  --forest: #0B5C44;
+  --sun: #F8D84B;
+  --sun-edge: #D9A522;
+  --tag: #EC2E48;
+  --tag-edge: #B4162E;
+  --slate: #2E3441;
+  --slate-2: #3C4352;
+  --slate-edge: #1D2129;
+  --cap-ink: #15191F;
+  --cap: #F7F8FA;
+  --cap-edge: #BFC6D0;
+  --cap-yellow: #FAD86C;
+  --cap-yellow-edge: #DFA33A;
+
+  --paper: #FFFFFF;
+  --card: #FFFFFF;
+  --tint: #EEF5F1;
+  --ink: #15191F;
+  --muted: #5D6670;
+  --line: #DCE6E0;
+  --green: #0B8459;
+  --green-2: #0B8459;
+  --green-deep: #075E40;
+  --mint: #E1F3EA;
+  --mint-2: #EEF5F1;
+  --red: #E3263F;
+  --key: var(--cap);
+  --key-edge: var(--cap-edge);
+  --stage: linear-gradient(160deg, #0B8569 0%, #0B7559 40%, #0B5C44 100%);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0E1311; --card: #161D1A; --tint: #121916; --ink: #EEF3F0; --muted: #A3AFA9; --line: #24302B;
+    --green: #3CD69A; --green-2: #3CD69A; --green-deep: #8DEBC3; --mint: #123227; --mint-2: #121916; --red: #FF6B7D;
+    --stage: linear-gradient(160deg, #11896F 0%, #0B6A52 40%, #073F2F 100%);
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #0E1311; --card: #161D1A; --tint: #121916; --ink: #EEF3F0; --muted: #A3AFA9; --line: #24302B;
+  --green: #3CD69A; --green-2: #3CD69A; --green-deep: #8DEBC3; --mint: #123227; --mint-2: #121916; --red: #FF6B7D;
+  --stage: linear-gradient(160deg, #11896F 0%, #0B6A52 40%, #073F2F 100%);
+}
+body { background: var(--paper); }
+
+/* ------------------------------------------------------------------ the green stage */
+/* One background behind the header, the hero and the keyboard section; a small
+   script sets --stage-h to where the keyboard section ends. */
+.stage-bg { position: absolute; left: 0; right: 0; top: 0; height: var(--stage-h, 1500px); z-index: 0; overflow: hidden; pointer-events: none;
+  background: radial-gradient(60% 50% at 92% 4%, rgba(190, 214, 110, .55), transparent 70%), var(--stage); }
+.stage-bg::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 90px; background: linear-gradient(transparent, rgba(0, 0, 0, .12)); }
+.top, main, footer.site { position: relative; z-index: 1; }
+.stage-bg .glyph { position: absolute; color: #fff; opacity: .08; font: 800 var(--s, 180px)/1 "Noto Sans Bengali", "Kohinoor Bangla", sans-serif; transform: rotate(var(--r, -12deg)); user-select: none; }
+.stage-bg .spark { position: absolute; width: var(--s, 26px); height: var(--s, 26px); color: var(--c, var(--sun)); }
+.stage-bg .spark svg { display: block; width: 100%; height: 100%; }
+@media (prefers-reduced-motion: no-preference) {
+  .stage-bg .spark { animation: twinkle 3.4s ease-in-out infinite; animation-delay: var(--d, 0s); }
+  @keyframes twinkle { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(.7); opacity: .55; } }
+}
+
+/* Header on the stage: the logo sits on a white card, the links are white */
+.top { background: none; }
+header.site { padding-top: 18px; }
+.brand { justify-self: start; width: max-content; display: inline-flex; padding: 8px 12px; border-radius: 16px; background: #fff; box-shadow: 0 5px 0 rgba(0, 0, 0, .16); }
+.brand .logo { width: 112px; }
+nav.site a { color: #fff; opacity: .92; }
+nav.site a:hover { opacity: 1; color: #fff; text-decoration: underline; text-decoration-thickness: 2px; }
+.top .lang { background: rgba(255, 255, 255, .16); box-shadow: none; }
+.top .lang button { color: #fff; }
+.top .lang button[aria-pressed="true"] { background: #fff; color: var(--forest); box-shadow: 0 3px 0 rgba(0, 0, 0, .18); }
+.top .lang i { background: rgba(255, 255, 255, .35); }
+@media (max-width: 640px) {
+  nav.site a, nav.site a:last-child { background: rgba(255, 255, 255, .14); color: #fff; box-shadow: none; }
+  .brand .logo { width: 96px; }
+}
+
+/* ------------------------------------------------------------------ hero */
+.top-hero { background: none; }
+.hero { color: #fff; position: relative; }
+/* The headline is typed into a white text box, slightly tilted, with a red cursor */
+.hero h1, :root:not([data-theme="dark"]) .hero h1, :root[lang="bn"] .hero h1, :root[lang="bn"]:not([data-theme="dark"]) .hero h1 {
+  display: inline-block; width: auto; max-width: 100%; box-sizing: border-box; margin: 8px auto 34px; padding: .42em .7em .38em;
+  background: #fff; color: var(--cap-ink); border-radius: .42em; transform: rotate(-2deg);
+  box-shadow: 0 .16em 0 rgba(4, 50, 36, .35), 0 .5em 1.2em -.4em rgba(0, 0, 0, .35); }
+.hero > div:first-child { text-align: center; }
+.tw-text.typing::after { width: .07em; background: var(--tag); border-radius: 2px; }
+.hero .trust { color: rgba(255, 255, 255, .92); }
+.hero .trust .shield { background: #fff; color: var(--green); box-shadow: 0 6px 0 rgba(0, 0, 0, .16); }
+.hero .trust .shield svg, .hero .trust svg { color: var(--green); }
+.hero .meta, .hero .meta .m1, .hero .meta .m2, .hero .meta .ver { color: rgba(255, 255, 255, .85); }
+.hero .meta a, .hero .meta .how a, .hero a:not(.download) { color: #fff; text-decoration: underline; text-decoration-color: rgba(255, 255, 255, .55); }
+.hero .dl-count, .hero .dl-count strong { color: #fff; }
+/* Download: a big yellow key */
+.hero .download { background: var(--sun); color: var(--cap-ink); border-radius: 18px; box-shadow: 0 6px 0 var(--sun-edge); transition: transform .08s, box-shadow .08s; }
+.hero .download:hover { background: #FFE266; }
+.hero .download:active { transform: translateY(4px); box-shadow: 0 2px 0 var(--sun-edge); }
+.hero .download svg { color: var(--cap-ink); }
+
+/* The sun and the price tag: free */
+.price { position: absolute; z-index: 1; pointer-events: none; }
+.price .sun { position: absolute; border-radius: 50%; background: var(--sun); }
+.price .tag { position: absolute; display: grid; place-items: center; background: var(--tag); color: #fff; border-radius: 14px 18px 18px 14px;
+  font: 800 44px/1 "Noto Sans Bengali", "Kohinoor Bangla", sans-serif; box-shadow: 0 8px 0 var(--tag-edge); transform: rotate(12deg); }
+.price .tag::before { content: ""; position: absolute; left: 16px; top: 50%; width: 14px; height: 14px; margin-top: -7px; border-radius: 50%; background: var(--forest); }
+.price .tag { white-space: nowrap; letter-spacing: -.01em; }
+:root[lang="en"] .price .tag { font-family: var(--sans); font-weight: 800; }
+@media (min-width: 1001px) {
+  .price { right: max(16px, calc(50% - 640px)); top: 150px; width: 300px; height: 300px; }
+  .price .sun { right: 30px; top: 0; width: 190px; height: 190px; }
+  .price .tag { right: 30px; top: 120px; width: 176px; height: 92px; padding-left: 30px; font-size: 46px; }
+  :root[lang="en"] .price .tag { font-size: 40px; }
+}
+@media (min-width: 641px) and (max-width: 1000px) {
+  .price { right: 12px; top: 150px; width: 170px; height: 170px; }
+  .price .sun { right: 10px; top: 0; width: 110px; height: 110px; }
+  .price .tag { right: 18px; top: 74px; width: 112px; height: 64px; padding-left: 18px; font-size: 30px; border-radius: 10px 13px 13px 10px; box-shadow: 0 6px 0 var(--tag-edge); }
+  .price .tag::before { left: 10px; width: 10px; height: 10px; margin-top: -5px; }
+  :root[lang="en"] .price .tag { font-size: 25px; }
+}
+@media (max-width: 640px) {
+  .price { right: 10px; top: 84px; width: 96px; height: 96px; }
+  .price .sun { right: 4px; top: 0; width: 64px; height: 64px; }
+  .price .tag { right: 8px; top: 42px; width: 74px; height: 42px; padding-left: 12px; font-size: 20px; border-radius: 8px 10px 10px 8px; box-shadow: 0 4px 0 var(--tag-edge); }
+  .price .tag::before { left: 7px; width: 7px; height: 7px; margin-top: -3.5px; }
+  :root[lang="en"] .price .tag { font-size: 17px; }
+  .hero h1, :root[lang="bn"] .hero h1 { margin-top: 8px; transform: rotate(-1.5deg); }
+}
+
+/* ------------------------------------------------------------------ keyboard section on the stage */
+section.layout { background: none; border-top: 0; color: #fff; padding-bottom: 72px; }
+section.layout h2 { color: #fff; }
+section.layout .lead { color: rgba(255, 255, 255, .88); }
+section.layout .kb-pdf-row .kb-pdf, section.layout .kb-pdf { color: #fff; }
+section.layout .kb-font > span { color: rgba(255, 255, 255, .9); }
+
+/* Toolbar buttons are small white keys */
+.kb-stage:not(.full) .shift-toggle, .kb-stage:not(.full) .kb-lang, .kb-stage:not(.full) .kb-full, .kb-stage:not(.full) .kb-screen,
+.kb-stage:not(.full) .kb-sound, .kb-stage:not(.full) .kb-font select {
+  background-color: var(--cap); color: var(--cap-ink); border-radius: 12px; box-shadow: 0 4px 0 var(--cap-edge); }
+.kb-stage:not(.full) .kb-sound { border-radius: 12px; }
+.kb-stage:not(.full) .kb-save, .kb-stage.full .kb-save { background: var(--sun); color: var(--cap-ink); border-radius: 12px; box-shadow: 0 4px 0 var(--sun-edge); }
+.kb-stage .kb-lang[aria-pressed="true"], .kb-stage .shift-toggle[aria-pressed="true"] { background: var(--tag); color: #fff; box-shadow: 0 4px 0 var(--tag-edge); }
+.kb-stage .kb-lang kbd { box-shadow: inset 0 0 0 1px var(--cap-edge); }
+.kb-stage .kb-sound[aria-pressed="true"] { background: var(--mint); color: var(--green-deep); }
+.kb-stage:not(.full) .kb-tools button:active { transform: translateY(3px); }
+
+/* The typing box: the white text box of the picture, red cursor */
+.kb-pad, .kb-stage .kb-pad { background: #fff; color: var(--cap-ink); border-radius: 18px; caret-color: var(--tag);
+  box-shadow: 0 6px 0 rgba(4, 50, 36, .3), 0 18px 30px -20px rgba(0, 0, 0, .4); }
+.kb-pad:focus { box-shadow: 0 0 0 3px var(--sun), 0 6px 0 rgba(4, 50, 36, .3); }
+.kb-pad::placeholder { color: #7A838C; }
+
+/* The keyboard: dark base, chunky keys */
+.kb:not(.mac), .kb-stage .kb:not(.mac) { background: var(--slate); border-radius: 30px; padding: 18px; gap: 10px;
+  box-shadow: inset 0 0 0 6px var(--slate-2), 0 10px 0 var(--slate-edge), 0 30px 50px -24px rgba(0, 0, 0, .55); }
+.kb:not(.mac) .kb-row { gap: 8px; }
+.kb:not(.mac) .kb-key { background: var(--cap); color: var(--cap-ink); border-radius: 12px; box-shadow: 0 5px 0 var(--cap-edge); transition: transform .08s, box-shadow .08s, background .12s; }
+.kb:not(.mac) .kb-key .bn { color: var(--cap-ink); font-weight: 700; }
+.kb:not(.mac) .kb-key .en { color: #6B7480; font-weight: 600; }
+.kb:not(.mac) .kb-key .alt { color: var(--tag); }
+.kb:not(.mac) .kb-key.kar { background: var(--cap-yellow); box-shadow: 0 5px 0 var(--cap-yellow-edge); }
+.kb:not(.mac) .kb-key.kar .en { color: #7A5A12; }
+.kb:not(.mac) .kb-key:not(.lbl):hover { background: #fff; }
+.kb:not(.mac) .kb-key.kar:not(.lbl):hover { background: #FFE184; }
+/* The key being pressed turns red, like H in the picture */
+.kb:not(.mac) .kb-key.hit, .kb:not(.mac) .kb-key.kar.hit { background: var(--tag); box-shadow: 0 1px 0 var(--tag-edge); transform: translateY(4px); }
+.kb:not(.mac) .kb-key.hit .bn, .kb:not(.mac) .kb-key.hit .en, .kb:not(.mac) .kb-key.hit .alt, .kb:not(.mac) .kb-key.hit .top, .kb:not(.mac) .kb-key.hit .bot { color: #fff; }
+/* Shift, Tab, Delete and the other named keys: darker keys on the dark base */
+.kb:not(.mac) .kb-key.lbl, .kb:not(.mac) .kb-phone .kb-key.lbl { background: var(--slate-2); box-shadow: 0 5px 0 var(--slate-edge); }
+.kb:not(.mac) .kb-key.lbl .sym, .kb:not(.mac) .kb-key.lbl .word { color: #E9EDF2; }
+.kb:not(.mac) .kb-key.act:hover { background: #4A5263; }
+.kb:not(.mac) .kb-key.act-shift.down { background: var(--tag); box-shadow: 0 1px 0 var(--tag-edge); transform: translateY(4px); }
+.kb:not(.mac) .kb-key.pu { color: var(--cap-ink); }
+.kb:not(.mac) .kb-key.pu .top { color: #6B7480; }
+.kb.english:not(.mac) .kb-key .bn { color: var(--cap-ink); }
+@media (max-width: 640px) {
+  .kb:not(.mac), .kb-stage .kb:not(.mac) { border-radius: 0; padding: 12px 4px 14px; gap: 10px; box-shadow: inset 0 3px 0 var(--slate-2); }
+  .kb:not(.mac) .kb-row { gap: 5px; }
+  .kb:not(.mac) .kb-phone .kb-key { border-radius: 9px; box-shadow: 0 4px 0 var(--cap-edge); }
+  .kb:not(.mac) .kb-phone .kb-key.kar { box-shadow: 0 4px 0 var(--cap-yellow-edge); }
+  .kb:not(.mac) .kb-phone .kb-key.lbl { box-shadow: 0 4px 0 var(--slate-edge); }
+  .kb:not(.mac) .kb-phone .act-space .word { color: #E9EDF2; }
+  .kb:not(.mac) .kb-phone .act-space { background: var(--slate-2); }
+}
+/* Full-screen typing keeps the keyboard's look on a calm background */
+.kb-stage.full { background: var(--tint); color: var(--ink); }
+.kb-stage.full .kb-font > span { color: var(--muted); }
+.kb-stage.full .shift-toggle, .kb-stage.full .kb-lang, .kb-stage.full .kb-sound, .kb-stage.full .kb-close, .kb-stage.full .kb-font select {
+  background-color: var(--cap); color: var(--cap-ink); border-radius: 12px; box-shadow: 0 4px 0 var(--cap-edge); }
+
+/* ------------------------------------------------------------------ the rest of the page */
+section.see, section.install, section.typing, section.modes, section.about, section.news, section.faq { position: relative; }
+section.install, section.modes, section.news { background: var(--tint); }
+h2 { letter-spacing: -.02em; }
+/* Cards become keycaps: flat faces with a solid bottom edge */
+.faq-card, .rule-card, .mode, .releases li, .uninstall, ol.steps .shot, .note-banner {
+  border-radius: 20px; box-shadow: 0 0 0 1px var(--line), 0 5px 0 var(--line); }
+.mode + .mode { background: var(--slate); color: #EEF1F4; box-shadow: 0 0 0 1px var(--slate-edge), 0 6px 0 var(--slate-edge); }
+.faq summary::after { border-color: var(--green); }
+/* Keys in the typing rules look like the keyboard's keys */
+.rule kbd, kbd.k { background: var(--cap); color: var(--cap-ink); border-radius: 8px; box-shadow: 0 3px 0 var(--cap-edge); border: 0; }
+/* Green buttons elsewhere are keys too */
+.stick-dl { box-shadow: 0 4px 0 var(--green-deep); }
+.hk-open { box-shadow: 0 5px 0 var(--green-deep), 0 14px 30px -12px rgba(0, 0, 0, .4); }
+
+/* ------------------------------------------------------------------ footer: back to the green */
+footer.site { background: var(--stage); color: #fff; border-top: 0; overflow: hidden; }
+footer.site::before { content: "ক"; position: absolute; right: -20px; bottom: -70px; font: 800 320px/1 "Noto Sans Bengali", "Kohinoor Bangla", sans-serif; color: #fff; opacity: .07; pointer-events: none; }
+.foot-grid { border-bottom-color: rgba(255, 255, 255, .18); }
+.foot-brand .foot-logo { padding: 8px 12px; border-radius: 16px; background: #fff; box-shadow: 0 5px 0 rgba(0, 0, 0, .16); }
+.foot-brand p, .foot-base p { color: rgba(255, 255, 255, .82); }
+.foot-col h2 { color: #fff; }
+.foot-col a, footer.site a:not(.to-top):not(.foot-logo) { color: rgba(255, 255, 255, .85); }
+.foot-col a:hover { color: #fff; }
+footer.site .stats li { background: rgba(255, 255, 255, .1); box-shadow: none; }
+footer.site .stats b { color: #fff; }
+footer.site .stats span { color: rgba(255, 255, 255, .75); }
+footer.site .stats svg { background: rgba(255, 255, 255, .16); color: #fff; }
+footer.site .stats li.bots svg { background: rgba(255, 255, 255, .1); color: rgba(255, 255, 255, .8); }
+
+/* small labels on keycaps: darker red and grey so they stay readable */
+.kb:not(.mac) .kb-key .alt { color: #A3122A; }
+.kb:not(.mac) .kb-key.hit .alt, .kb:not(.mac) .kb-key.act-shift.down .alt { color: #fff; }
+.kb-lang > kbd { color: #4B5361; }
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) :is(section.install, .modes, .news) a:not(.btn):not(.download) { color: #08704B; }
+}
+
+/* ------------------------------------------------------------------ December 31 fixes */
+/* The trust line under the shield: larger and heavier so it reads on the green */
+.hero .trust, .hero .trust .tw, .hero .trust .tw-text { color: #fff; font-weight: 500; text-shadow: 0 1px 2px rgba(0, 40, 28, .35); }
+.hero .trust { font-size: 18px; line-height: 1.55; max-width: 34em; margin-left: auto; margin-right: auto; }
+:root[lang="bn"] .hero .trust { font-size: 19px; }
+@media (max-width: 640px) { .hero .trust, :root[lang="bn"] .hero .trust { font-size: 17px; } }
+.hero .meta, .hero .meta .m1, .hero .meta .m2, .hero .meta .ver { color: #fff; opacity: .92; }
+
+/* Cards that hold rows get room on the left and right */
+.rule-card { background: var(--card); padding: 6px 26px; }
+.rule { border-radius: 0; box-shadow: none; }
+.faq-card { background: var(--card); padding: 4px 30px; border-top: 0; }
+.faq-card details:last-child { border-bottom: 0; }
+@media (max-width: 640px) {
+  .rule-card { padding: 4px 18px; }
+  .faq-card { padding: 2px 18px; }
+}
+
+/* The Mac look for the keyboard (the switch in the toolbar): light keys, as before */
+.kb.mac { --key: #FFFFFF; --key-edge: #C8D2CB; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .kb.mac { --key: #223028; --key-edge: #0B110D; } }
+:root[data-theme="dark"] .kb.mac { --key: #223028; --key-edge: #0B110D; }
+.kb.mac { box-shadow: 0 10px 0 rgba(0, 0, 0, .14), 0 30px 50px -24px rgba(0, 0, 0, .45); }
+.kb-look { display: inline-flex; padding: 4px; gap: 2px; border-radius: 14px; background: rgba(255, 255, 255, .16); }
+.kb-look button { border: 0; padding: 7px 12px; border-radius: 10px; background: none; color: #fff; font: 600 14px var(--sans); cursor: pointer; white-space: nowrap; }
+:root[lang="bn"] .kb-look button { font-family: "Noto Sans Bengali", var(--sans); }
+.kb-look button[aria-pressed="true"] { background: var(--cap); color: var(--cap-ink); box-shadow: 0 3px 0 var(--cap-edge); }
+.kb-look button:focus-visible { outline: 3px solid var(--sun); outline-offset: 1px; }
+.kb-stage.full .kb-look { background: var(--line); }
+.kb-stage.full .kb-look button { color: var(--ink); }
+.kb-stage.full .kb-look button[aria-pressed="true"] { color: var(--cap-ink); }
+
+/* The floating menu bar: a small piece of the green stage */
+.stick-in { background: var(--stage); border: 0; box-shadow: 0 6px 0 rgba(4, 50, 36, .45), 0 18px 34px -14px rgba(0, 0, 0, .45); position: relative; overflow: hidden; }
+.stick-in::before { content: ""; position: absolute; inset: 0; background: radial-gradient(40% 120% at 96% 0%, rgba(190, 214, 110, .45), transparent 70%); pointer-events: none; }
+.stick-in > * { position: relative; }
+.stick-brand { background: #fff; border-radius: 12px; padding: 4px 8px; box-shadow: 0 3px 0 rgba(0, 0, 0, .18); }
+.stick-brand img { height: 30px; }
+.stick-nav a { color: #fff; opacity: .9; }
+.stick-nav a:hover { background: rgba(255, 255, 255, .16); opacity: 1; }
+.stick-nav a.here { background: #fff; color: var(--forest); opacity: 1; box-shadow: 0 3px 0 rgba(0, 0, 0, .18); }
+.stick-dl, :root[data-theme="dark"] .stick-dl { background: var(--sun); color: var(--cap-ink); box-shadow: 0 4px 0 var(--sun-edge); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .stick-dl { color: var(--cap-ink); } }
+.stick-dl:hover { background: #FFE266; }
+.stick-dl:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--sun-edge); }
+.stick .lang, .stick-lang { background: rgba(255, 255, 255, .16); box-shadow: none; }
+.stick .lang button, .stick-lang button { color: #fff; }
+.stick .lang button[aria-pressed="true"], .stick-lang button[aria-pressed="true"] { background: #fff; color: var(--forest); box-shadow: 0 3px 0 rgba(0, 0, 0, .18); }
+.stick-menu, :root[data-theme="dark"] .stick-menu { background: var(--cap); color: var(--cap-ink); box-shadow: 0 3px 0 var(--cap-edge); }
+@media (max-width: 1000px) {
+  .stick-nav a { background: rgba(255, 255, 255, .12); }
+}
+
+/* Back to top: a dark key */
+.to-top, .to-top:hover, footer.site .to-top, footer.site .to-top:hover { background: var(--slate); color: #fff; box-shadow: 0 4px 0 var(--slate-edge), 0 10px 20px -10px rgba(0, 0, 0, .5); }
+:root[data-theme="dark"] .to-top, :root[data-theme="dark"] footer.site .to-top { color: #fff; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .to-top, :root:not([data-theme="light"]) footer.site .to-top { color: #fff; } }
+@media (max-width: 640px) {
+  .kb-stage:not(.full) .kb-tools-b .kb-look { grid-column: 1 / -1; display: flex; }
+  .kb-stage:not(.full) .kb-look button { flex: 1; height: 40px; font-size: 15px; }
+  .stage-bg .spark:nth-of-type(n+4) { display: none; }
+}
+/* The floating bar stays out of the way while typing full window */
+html.kb-full-on .stick { display: none; }
+@media (min-width: 641px) and (max-width: 1000px) { .hero .trust, :root[lang="bn"] .hero .trust { max-width: 27em; } }
+
+/* ------------------------------------------------------------------ round 3 */
+/* Typing box: English stays in an English font whatever Bangla font is chosen.
+   The Bangla fonts only cover Bangla letters, so Latin falls to the system font. */
+@font-face { font-family: "Bijoy Noto"; font-style: normal; font-weight: 100 900; font-display: swap;
+  src: url("fonts/noto-sans-bengali.woff2") format("woff2");
+  unicode-range: U+0951-0952, U+0964-0965, U+0980-09FE, U+1CD0-1CFA, U+200C-200D, U+20B9, U+25CC, U+A8F1; }
+.kb-stage { --kb-font: "Bijoy Noto"; }
+.kb-stage .kb-pad { font-family: var(--kb-font), -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", "Segoe UI", Roboto, Arial, "Noto Sans Bengali", sans-serif; }
+
+/* The sun: rays around it and a word above the FREE tag */
+.price .sun { display: grid; justify-items: center; align-content: start; }
+.price .sun::before { content: ""; position: absolute; inset: -22%; border-radius: 50%;
+  background: repeating-conic-gradient(from 6deg, var(--sun) 0 3deg, transparent 3deg 20deg);
+  -webkit-mask: radial-gradient(circle, transparent 60%, #000 61%, #000 72%, transparent 73%);
+          mask: radial-gradient(circle, transparent 61%, #000 62%, #000 74%, transparent 75%); opacity: .9; }
+@media (prefers-reduced-motion: no-preference) {
+  .price .sun::before { animation: rays 40s linear infinite; }
+  @keyframes rays { to { transform: rotate(360deg); } }
+}
+.price .sun-word { position: relative; margin-top: 24%; font: 800 30px/1 "Noto Sans Bengali", "Kohinoor Bangla", sans-serif; color: var(--forest); transform: rotate(-8deg); letter-spacing: -.01em; }
+:root[lang="en"] .price .sun-word { font-family: var(--sans); font-size: 26px; text-transform: none; }
+@media (min-width: 641px) and (max-width: 1000px) { .price .sun-word { font-size: 18px; margin-top: 22%; } :root[lang="en"] .price .sun-word { font-size: 15px; } }
+@media (max-width: 640px) { .price .sun-word { font-size: 11px; margin-top: 20%; } :root[lang="en"] .price .sun-word { font-size: 9.5px; } .price .sun::before { inset: -18%; } }
+
+/* Numbers and labels down the page use the same keys as the top */
+ol.steps .num { background: var(--sun); color: var(--cap-ink); border-radius: 9px; box-shadow: 0 3px 0 var(--sun-edge); }
+.uninstall li::before { background: var(--sun); color: var(--cap-ink); border-radius: 8px; box-shadow: 0 3px 0 var(--sun-edge); }
+.releases li { background: var(--card); border-radius: 20px; box-shadow: 0 0 0 1px var(--line), 0 5px 0 var(--line); }
+.releases .rel-tag { display: inline-block; padding: 2px 10px; border-radius: 9px; background: var(--slate); color: #fff; font-size: 16px; box-shadow: 0 3px 0 var(--slate-edge); margin-bottom: 6px; }
+.mode-cards .mode:first-child { background: var(--card); }
+section h2 + .lead, section h2 + p { text-wrap: pretty; }
+
+/* ------------------------------------------------------------------ the chat */
+.hk-open { background: var(--green); color: #fff; box-shadow: 0 5px 0 var(--green-deep), 0 14px 30px -12px rgba(0, 0, 0, .4); }
+:root[data-theme="dark"] .hk-open { background: #0E7552; color: #fff; box-shadow: 0 5px 0 #0A5A3E, 0 14px 30px -12px rgba(0, 0, 0, .6); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .hk-open { background: #0E7552; color: #fff; box-shadow: 0 5px 0 #0A5A3E, 0 14px 30px -12px rgba(0, 0, 0, .6); } }
+.hk-box { border-radius: 26px; overflow: hidden; background: var(--paper); box-shadow: 0 0 0 1px rgba(0, 0, 0, .06), 0 8px 0 rgba(4, 50, 36, .35), 0 30px 70px -24px rgba(0, 0, 0, .5); }
+.hk-head, :root[data-theme="dark"] .hk-head { background: var(--stage); color: #fff; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; padding: 14px 14px 14px 16px; overflow: hidden; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .hk-head { color: #fff; } }
+.hk-head::after { content: "ক"; position: absolute; right: 52px; top: -22px; font: 800 96px/1 "Noto Sans Bengali", sans-serif; color: #fff; opacity: .08; pointer-events: none; }
+.hk-head .hk-logo { background: #fff; border-radius: 10px; padding: 4px 6px; box-shadow: 0 3px 0 rgba(0, 0, 0, .18); }
+.hk-head .hk-logo img { height: 28px; }
+.hk-head small { color: rgba(255, 255, 255, .85); }
+.hk-x { background: var(--cap); color: var(--cap-ink); border-radius: 10px; box-shadow: 0 3px 0 var(--cap-edge); position: relative; z-index: 1; }
+.hk-x:hover { background: #fff; color: var(--cap-ink); }
+.hk-modes { background: var(--tint); border-radius: 14px; padding: 4px; margin: 12px 14px 0; }
+.hk-modes button { border-radius: 10px; height: 32px; }
+.hk-modes button.on, :root[data-theme="dark"] .hk-modes button.on { background: var(--cap); color: var(--cap-ink); box-shadow: 0 3px 0 var(--cap-edge); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .hk-modes button.on { background: var(--cap); color: var(--cap-ink); } }
+.hk-msg.bot, :root[data-theme="dark"] .hk-msg.bot { background: var(--tint); color: var(--ink); border-radius: 18px 18px 18px 6px; box-shadow: 0 0 0 1px var(--line); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .hk-msg.bot { background: var(--tint); color: var(--ink); } }
+.hk-msg.me, :root[data-theme="dark"] .hk-msg.me { background: var(--green-deep); color: #fff; border-radius: 18px 18px 6px 18px; box-shadow: 0 3px 0 rgba(4, 50, 36, .35); }
+:root[data-theme="dark"] .hk-msg.me { background: #0E7552; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .hk-msg.me { background: #0E7552; color: #fff; } }
+.hk-msg kbd { background: var(--cap); color: var(--cap-ink); border-radius: 7px; box-shadow: 0 2px 0 var(--cap-edge); }
+.hk-msg.bot .hk-bn { color: var(--green-deep); }
+.hk-chips button { background: var(--cap); color: var(--cap-ink); border-radius: 12px; box-shadow: 0 3px 0 var(--cap-edge); font-weight: 500; }
+.hk-chips button:hover { background: var(--sun); color: var(--cap-ink); box-shadow: 0 3px 0 var(--sun-edge); }
+.hk-chips button:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--cap-edge); }
+.hk-form { background: var(--paper); box-shadow: 0 -1px 0 var(--line); }
+.hk-form input { border-radius: 14px; background: var(--card); box-shadow: inset 0 0 0 1.5px var(--line); }
+.hk-form input:focus { box-shadow: inset 0 0 0 2px var(--green), 0 0 0 3px rgba(248, 216, 75, .6); }
+.hk-form button, :root[data-theme="dark"] .hk-form button { width: 44px; border-radius: 12px; background: var(--sun); color: var(--cap-ink); box-shadow: 0 3px 0 var(--sun-edge); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .hk-form button { color: var(--cap-ink); } }
+.hk-form button:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--sun-edge); }
+@media (max-width: 640px) { .hk-box { border-radius: 0; box-shadow: none; } }
+/* The sun rises behind the headline box */
+.hero h1 { position: relative; z-index: 2; }
+
+/* ------------------------------------------------------------------ round 4 */
+/* Printable layout link: a white key, readable on any background */
+section.layout .kb-pdf-row .kb-pdf, section.layout .kb-pdf { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 12px;
+  background: var(--cap); color: var(--cap-ink); font-weight: 600; text-decoration: none; box-shadow: 0 4px 0 var(--cap-edge); }
+section.layout .kb-pdf:hover { background: #fff; text-decoration: none; }
+section.layout .kb-pdf:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--cap-edge); }
+section.layout .kb-pdf svg { color: var(--cap-ink); }
+
+/* Install steps: each step is one card; cards in a row are the same height,
+   the picture fills the top, the text has room on both sides */
+ol.steps { align-items: stretch; }
+ol.steps .arrow { align-self: center; }
+ol.steps .shot { display: flex; flex-direction: column; padding: 0 0 20px; background: var(--card); overflow: hidden; }
+ol.steps .shot figure { margin: 0 0 18px; border-radius: 0; box-shadow: 0 1px 0 var(--line); }
+ol.steps .step-head { padding: 0 22px; }
+@media (max-width: 640px) { ol.steps .step-head { padding: 0 16px; } ol.steps .shot { padding-bottom: 16px; } }
+/* Keep the space for the trust line from the start, so nothing jumps while the
+   headline types and the sun and tag never land on the Download button */
+.hero .trust, .hero .trust.show { max-height: none; margin-top: 18px; padding-top: 12px; padding-bottom: 12px; overflow: visible; }
+/* The sun's rays never make the page scroll sideways */
+body { overflow-x: clip; }
+@media (min-width: 641px) { .hero .trust, .hero .trust.show, :root[lang="bn"] .hero .trust, :root[lang="bn"] .hero .trust.show { max-width: min(34em, var(--trust-max, 34em)); } }

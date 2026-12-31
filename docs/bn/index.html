@@ -714,10 +714,12 @@ html[lang="bn"] .hk-chips button { font-family: "Noto Sans Bengali", "Kohinoor B
 .foot-links { display: flex; flex-wrap: wrap; gap: 6px 22px; }
 html[lang="bn"] .kb-out, html[lang="bn"] .mode .mode-note, html[lang="bn"] .mode li, html[lang="bn"] .releases .rel-date { font-family: "Noto Sans Bengali", "Kohinoor Bangla", -apple-system, sans-serif; }
 </style>
-<link rel="stylesheet" href="../site.css?v=13">
+<link rel="stylesheet" href="../site.css?v=14">
+<link rel="stylesheet" href="../theme.css?v=9">
 </head>
 <body>
 <a class="skip" href="#main" data-i18n="skip">মূল অংশে যান</a>
+<div class="stage-bg" aria-hidden="true"><span class="glyph" style="left:3%;top:7%;--s:230px;--r:-14deg">অ</span><span class="glyph" style="left:37%;top:2%;--s:150px;--r:10deg">ক</span><span class="glyph" style="left:58%;top:16%;--s:120px;--r:8deg">ঘ</span><span class="glyph" style="left:2%;top:38%;--s:170px;--r:-8deg">গ</span><span class="glyph" style="left:86%;top:46%;--s:190px;--r:14deg">খ</span><span class="glyph" style="left:90%;top:80%;--s:150px;--r:-10deg">ঙ</span><span class="glyph" style="left:4%;top:78%;--s:140px;--r:6deg">চ</span><span class="glyph" style="left:47%;top:62%;--s:200px;--r:-6deg">ব</span><span class="spark" style="left:8%;top:24%;--s:26px;--c:var(--sun);--d:0s"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0c.6 6.2 5.8 11.4 12 12-6.2.6-11.4 5.8-12 12-.6-6.2-5.8-11.4-12-12C6.2 11.4 11.4 6.2 12 0z"/></svg></span><span class="spark" style="left:53%;top:11%;--s:22px;--c:#fff;--d:1.1s"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0c.6 6.2 5.8 11.4 12 12-6.2.6-11.4 5.8-12 12-.6-6.2-5.8-11.4-12-12C6.2 11.4 11.4 6.2 12 0z"/></svg></span><span class="spark" style="left:88%;top:30%;--s:30px;--c:var(--sun);--d:.6s"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0c.6 6.2 5.8 11.4 12 12-6.2.6-11.4 5.8-12 12-.6-6.2-5.8-11.4-12-12C6.2 11.4 11.4 6.2 12 0z"/></svg></span><span class="spark" style="left:6%;top:47%;--s:18px;--c:#fff;--d:1.8s"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0c.6 6.2 5.8 11.4 12 12-6.2.6-11.4 5.8-12 12-.6-6.2-5.8-11.4-12-12C6.2 11.4 11.4 6.2 12 0z"/></svg></span><span class="spark" style="left:93%;top:66%;--s:20px;--c:var(--sun);--d:2.3s"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0c.6 6.2 5.8 11.4 12 12-6.2.6-11.4 5.8-12 12-.6-6.2-5.8-11.4-12-12C6.2 11.4 11.4 6.2 12 0z"/></svg></span></div>
 <div class="stick" aria-hidden="true" inert>
   <div class="stick-in">
     <a class="stick-brand" href="#" aria-label="বিজয় বাংলা ফর ম্যাক, পাতার শুরুতে ফিরুন"><picture><source srcset="../logo-bn-dark.svg" media="(prefers-color-scheme: dark)"><img src="../logo-bn.svg" width="71" height="44" alt=""></picture></a>
@@ -777,6 +779,7 @@ html[lang="bn"] .kb-out, html[lang="bn"] .mode .mode-note, html[lang="bn"] .mode
   <div class="wrap">
 
     <div class="hero">
+      <div class="price" aria-hidden="true"><span class="sun"><span class="sun-word" data-i18n="forever">চিরকাল</span></span><span class="tag" data-i18n="free">ফ্রি</span></div>
       <div>
         <span hidden data-i18n="heroTitle">ম্যাকে বিজয় লেআউটে বাংলা লিখুন</span>
         <h1 class="tw" id="twHead" aria-label="ম্যাকে বিজয় লেআউটে বাংলা লিখুন"><span class="tw-ghost" aria-hidden="true">ম্যাকে বিজয় লেআউটে বাংলা লিখুন</span><span class="tw-text" aria-hidden="true"></span></h1>
@@ -807,6 +810,7 @@ html[lang="bn"] .kb-out, html[lang="bn"] .mode .mode-note, html[lang="bn"] .mode
         <label class="kb-font"><span data-i18n="kbFont">ফন্ট</span><select aria-label="ফন্ট"></select></label>
       </div>
       <div class="kb-tools-b">
+        <div class="kb-look" role="group" aria-label="Keyboard style"><button type="button" data-look="colour" aria-pressed="true" data-i18n="kbColour">রঙিন</button><button type="button" data-look="mac" aria-pressed="false">Mac</button></div>
         <button type="button" class="kb-sound" aria-pressed="false" aria-label="কী-এর শব্দ" title="কী-এর শব্দ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="wave" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/><path class="mute" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
         <button type="button" class="kb-save" aria-label="টেক্সট ফাইল হিসেবে সেভ করুন"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg><span class="lbl-save" data-i18n="kbSave">সেভ করুন</span><span class="lbl-saved" data-i18n="kbSaved" hidden>সেভ হয়েছে</span></button>
         <button type="button" class="kb-full"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span class="on-computer" data-i18n="kbWindow">পূর্ণ উইন্ডো</span><span class="on-phone" data-i18n="kbFull">পূর্ণ স্ক্রিন</span></button>
@@ -988,7 +992,7 @@ html[lang="bn"] .kb-out, html[lang="bn"] .mode .mode-note, html[lang="bn"] .mode
   <div class="wrap">
     <div class="foot-grid">
       <div class="foot-brand">
-        <a href="#top" class="foot-logo" aria-label="বিজয় বাংলা ফর ম্যাক, পাতার শুরুতে ফিরুন"><picture><source srcset="../logo-bn-dark.svg" media="(prefers-color-scheme: dark)"><img src="../logo-bn.svg" width="96" height="64" alt=""></picture></a>
+        <a href="#top" class="foot-logo" aria-label="বিজয় বাংলা ফর ম্যাক, পাতার শুরুতে ফিরুন"><picture><img src="../logo-bn.svg" width="96" height="64" alt=""></picture></a>
         <p data-i18n="footTag">macOS-এর জন্য বিনামূল্যের বিজয় কীবোর্ড। Apple-এর মাধ্যমে সাইন ও নোটারাইজ করা।</p>
       </div>
       <nav class="foot-col" aria-label="অ্যাপ">
@@ -1090,6 +1094,7 @@ window.phoneEdit = function (now, was, fixedLen) {
     q5: 'টাইপ করতে সমস্যা হলে কীভাবে জানাব?', a5: 'কোন কী চেপেছিলেন এবং কোন বাংলা লেখা আশা করেছিলেন, তা লিখে <a href="https://github.com/nasirahamed-design/bijoybanglaformac/issues">GitHub</a>-এ একটি issue খুলুন।',
     foot2: 'এটি একটি স্বতন্ত্র প্রকল্প; আনন্দ কম্পিউটার্সের সঙ্গে এর কোনো সম্পর্ক নেই। ‘বিজয়’ নামটি এর স্বত্বাধিকারীর ট্রেডমার্ক।',
     footGit: 'GitHub-এ সোর্স কোড',
+    free: 'ফ্রি', kbColour: 'রঙিন', forever: 'চিরকাল',
     footTag: 'macOS-এর জন্য বিনামূল্যের বিজয় কীবোর্ড। Apple-এর মাধ্যমে সাইন ও নোটারাইজ করা।',
     footProduct: 'অ্যাপ', footDownload: 'ম্যাকের জন্য ডাউনলোড', footLayout: 'কীবোর্ড লেআউট', footInstall: 'কীভাবে ইনস্টল করবেন', footNews: 'নতুন কী এসেছে',
     footHelp: 'সহায়তা', footFaq: 'প্রশ্ন ও উত্তর', footGuide: 'অ্যাক্টিভেশন গাইড (PDF)', footLegal: 'আইনি তথ্য',
@@ -1384,6 +1389,7 @@ window.phoneEdit = function (now, was, fixedLen) {
       var en = /[a-z]/.test(k) ? (shifted ? k.toUpperCase() : k) : (shifted ? SHIFTSYM[k] || k : k);
       el.querySelector('.en').textContent = english ? '' : label(k);
       el.querySelector('.bn').textContent = english ? en : ((shifted ? MAP[k][1] || SHIFTSYM[k] : MAP[k][0]) || '');
+      el.classList.toggle('kar', !english && /\u25CC/.test(el.querySelector('.bn').textContent));
       el.querySelector('.alt').textContent = english ? '' : MAP[k][1];
       el.setAttribute('aria-label', english ? en : label(k) + ': ' + MAP[k][0] + (MAP[k][1] ? ', Shift: ' + MAP[k][1] : ''));
       });
@@ -1490,6 +1496,15 @@ window.phoneEdit = function (now, was, fixedLen) {
     try { localStorage.setItem('kbSound', soundOn ? 'on' : 'off'); } catch (e) {}
   });
   showSound();
+  // Keyboard style: the colour keycaps (default) or the Mac look; remembered on this device
+  var looks = document.querySelectorAll('.kb-look button');
+  function setLook(l, save) {
+    kb.classList.toggle('mac', l === 'mac');
+    looks.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-look') === l)); });
+    if (save) try { localStorage.setItem('kbLook', l); } catch (e) {}
+  }
+  looks.forEach(function (b) { b.addEventListener('click', function () { setLook(b.getAttribute('data-look'), true); }); });
+  try { if (localStorage.getItem('kbLook') === 'mac') setLook('mac'); } catch (e) {}
   // Like a phone keyboard: one tap shifts the next letter only, a quick second tap locks it
   var locked = false, lastShiftTap = 0;
   function tapShift() {
@@ -1745,7 +1760,7 @@ window.phoneEdit = function (now, was, fixedLen) {
   var loaded = {};
   function use(id) {
     var f = ALL.filter(function (x) { return x[0] === id; })[0] || ALL[0];
-    var family = '"Noto Sans Bengali"';
+    var family = '"Bijoy Noto"';
     if (f[0] === 'device') family = '"Kohinoor Bangla", "Bangla MN", "Bangla Sangam MN", "Nirmala UI", "Vrinda", sans-serif';
     else if (f[2]) {
       family = '"BB ' + f[1] + '"';
@@ -1899,6 +1914,36 @@ window.phoneEdit = function (now, was, fixedLen) {
   start();
 })();
 
+// The green stage behind the top of the page ends where the keyboard section ends
+(function () {
+  var bg = document.querySelector('.stage-bg'), end = document.getElementById('layout');
+  if (!bg || !end) return;
+  function size() { document.documentElement.style.setProperty('--stage-h', Math.ceil(end.getBoundingClientRect().bottom + scrollY) + 'px'); }
+  size();
+  if ('ResizeObserver' in window) new ResizeObserver(size).observe(end);
+  addEventListener('resize', size); addEventListener('load', size);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(size);
+})();
+
+// The sun and the FREE tag sit just under the headline box, so the word on the
+// sun is never covered, however long the headline is
+(function () {
+  var hero = document.querySelector('.hero'), price = document.querySelector('.price'), h1 = document.getElementById('twHead');
+  if (!hero || !price || !h1) return;
+  function place() {
+    var sun = price.querySelector('.sun');
+    var top = h1.getBoundingClientRect().bottom - hero.getBoundingClientRect().top - sun.offsetHeight * 0.1;
+    price.style.top = Math.round(top) + 'px';
+    // The trust line stays clear of the tag: it may be as wide as the space between the tags on either side
+    var hr = hero.getBoundingClientRect(), left = Math.min(sun.getBoundingClientRect().left, price.querySelector('.tag').getBoundingClientRect().left) - 16;
+    hero.style.setProperty('--trust-max', Math.max(240, Math.floor(2 * (left - (hr.left + hr.width / 2)))) + 'px');
+  }
+  place();
+  if ('ResizeObserver' in window) new ResizeObserver(place).observe(h1);
+  addEventListener('resize', place); addEventListener('load', place);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
+})();
+
 // The headline stays on one line: its size follows the width of the page
 (function () {
   var head = document.getElementById('twHead');
@@ -1914,8 +1959,10 @@ window.phoneEdit = function (now, was, fixedLen) {
     probe.textContent = head.getAttribute('aria-label') || head.textContent;
     var room = head.parentNode.clientWidth, w = probe.getBoundingClientRect().width;
     if (!room || !w) return;
-    var max = innerWidth > 1000 ? 84 : 72;
-    head.style.fontSize = Math.max(14, Math.min(max, Math.floor(100 * room / w * 0.97 * 10) / 10)) + 'px';
+    // Room for the box around the headline (its padding is set in em)
+    var pad = (parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight)) / (parseFloat(cs.fontSize) || 1);
+    var max = innerWidth > 1000 ? 76 : 64;
+    head.style.fontSize = Math.max(13, Math.min(max, Math.floor(room / (w / 100 + pad) * 0.96 * 10) / 10)) + 'px';
   }
   fit();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
