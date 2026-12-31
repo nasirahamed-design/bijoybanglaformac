@@ -394,3 +394,12 @@ ol.steps .step-head { padding: 0 22px; }
 /* The sun's rays never make the page scroll sideways */
 body { overflow-x: clip; }
 @media (min-width: 641px) { .hero .trust, .hero .trust.show, :root[lang="bn"] .hero .trust, :root[lang="bn"] .hero .trust.show { max-width: min(34em, var(--trust-max, 34em)); } }
+/* Install steps: the installer window sits on a light panel, so its rounded
+   corners and soft shadow float instead of meeting the text below */
+ol.steps .shot figure { background: var(--tint); padding: 18px 18px 20px; box-shadow: none; overflow: visible; }
+/* the screenshots have rounded window corners with a little baked-in shadow: clip to the window */
+ol.steps .shot img { border-radius: 3.9% / 5.4%; box-shadow: 0 0 0 1px rgba(0, 0, 0, .07), 0 12px 24px -14px rgba(0, 0, 0, .35); }
+ol.steps .seal { right: 26px; bottom: 28px; }
+@media (max-width: 640px) { ol.steps .shot figure { padding: 12px 12px 14px; } ol.steps .seal { right: 18px; bottom: 20px; } }
+@media (max-width: 640px) { ol.steps .seal { font-size: 13px; padding: 5px 10px 5px 7px; right: 20px; bottom: 22px; } ol.steps .seal svg { width: 15px; height: 15px; } }
+@media (max-width: 640px) { ol.steps .seal span { font-size: 13px; } }
